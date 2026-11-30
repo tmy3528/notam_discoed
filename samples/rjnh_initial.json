@@ -1,0 +1,12 @@
+[
+  {
+    "notam_id": "A2001/26",
+    "icao": "RJNH",
+    "raw_text": "A2001/26 NOTAMN\nQ) RJJJ/QICAS/I/NBO/A/000/999/3445N13742E005\nA) RJNH B) 2611300100 C) 2612030800\nE) ILS RWY 27 U/S DUE TO MAINT"
+  },
+  {
+    "notam_id": "A2002/26",
+    "icao": "RJNH",
+    "raw_text": "A2002/26 NOTAMN\nQ) RJJJ/QACXX/IV/NBO/AE/000/999/3445N13742E005\nA) RJNH B) 2611280000 C) PERM\nE) TWR FREQ 126.2MHZ OPR"
+  }
+]

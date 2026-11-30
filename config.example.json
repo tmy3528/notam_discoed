@@ -1,0 +1,33 @@
+{
+  "icao": "RJAH",
+  "source": "notam_tokyo",
+  "mock_file": "samples/rjah_initial.json",
+  "state_file": "data/state.json",
+  "interval_seconds": 3600,
+  "baseline_on_switch": true,
+  "discord_webhook_url": "",
+  "timezone": "Asia/Tokyo",
+  "airfields": {
+    "RJAH": "百里基地（茨城空港）",
+    "RJNH": "浜松基地",
+    "RJNG": "岐阜基地",
+    "RJNK": "小松基地（小松空港）"
+  },
+  "notam_tokyo": {
+    "base_url": "https://notam.tokyo",
+    "user_agent": "notam-discord-notifier/0.2 (+local-monitoring; hourly-check)",
+    "timeout_seconds": 15,
+    "min_interval_seconds": 2.0,
+    "max_retries": 2
+  },
+  "faa_api": {
+    "base_url": "https://external-api.faa.gov/notamapi/v1/notams",
+    "client_id": "",
+    "client_secret": "",
+    "page_size": 100
+  },
+  "http_json": {
+    "url_template": "",
+    "headers": {}
+  }
+}

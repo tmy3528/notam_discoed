@@ -1,0 +1,39 @@
+name: Monitor NOTAM
+
+on:
+  schedule:
+    - cron: "9 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-notam:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run NOTAM check
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          NOTAM_ICAO: RJAH
+          NOTAM_SOURCE: notam_tokyo
+          NOTAM_STATE_FILE: data/state.json
+        run: python main.py run
+
+      - name: Commit updated state if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/state.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update NOTAM state"
+            git push
+          fi
