@@ -35,7 +35,7 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           NOTAM_ICAO: RJAH
-          NOTAM_SOURCE: notam_tokyo
+          NOTAM_SOURCE: skyinfo
           NOTAM_STATE_FILE: data/state.json
         run: python main.py run $RUN_FLAG
 
@@ -43,7 +43,7 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_RJNH }}
           NOTAM_ICAO: RJNH
-          NOTAM_SOURCE: notam_tokyo
+          NOTAM_SOURCE: skyinfo
           NOTAM_STATE_FILE: data/state_rjnh.json
         run: python main.py run $RUN_FLAG
 
@@ -51,7 +51,7 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_RJNG }}
           NOTAM_ICAO: RJNG
-          NOTAM_SOURCE: notam_tokyo
+          NOTAM_SOURCE: skyinfo
           NOTAM_STATE_FILE: data/state_rjng.json
         run: python main.py run $RUN_FLAG
 
@@ -59,7 +59,7 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_RJNA }}
           NOTAM_ICAO: RJNA
-          NOTAM_SOURCE: notam_tokyo
+          NOTAM_SOURCE: skyinfo
           NOTAM_STATE_FILE: data/state_rjna.json
         run: python main.py run $RUN_FLAG
 
@@ -67,7 +67,7 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL_RJNS }}
           NOTAM_ICAO: RJNS
-          NOTAM_SOURCE: notam_tokyo
+          NOTAM_SOURCE: skyinfo
           NOTAM_STATE_FILE: data/state_rjns.json
         run: python main.py run $RUN_FLAG
 

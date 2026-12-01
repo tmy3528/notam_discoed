@@ -1,4 +1,4 @@
-"""NOTAMデータ取得インターフェース・各種Fetcher・ICAO生テキストパーサー。"""
+﻿"""NOTAMデータ取得インターフェース・各種Fetcher・ICAO生テキストパーサー。"""
 
 from __future__ import annotations
 
@@ -21,6 +21,12 @@ from .models import NotamRecord
 _NOTAM_ID_RE = re.compile(r"\b([A-Z]\d{4}/\d{2})\b")
 _ITEM_MARKERS_RE = re.compile(r"(?:^|\s)([QABCDEFG])\)\s*")
 _YYMMDDHHMM_RE = re.compile(r"^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?:\s*(EST))?$")
+_PERIOD_TOKEN_RE = re.compile(r"^(\d{10}\s*(?:EST)?|PERM(?:ANENT)?|UFN)\b", re.I)
+_HTML_TAG_RE = re.compile(r"<[^>]+>")
+_JS_TAIL_NOISE_RE = re.compile(
+    r"\b(?:strNotamLocationNumber|strNotamData|notamLayer\.clearLayers|notamLayer\.addLayer|function\s+\w+|var\s+strNotam)\b.*",
+    re.S,
+)
 
 
 class NotamFetchError(RuntimeError):
@@ -35,16 +41,39 @@ class NotamFetcher(ABC):
         """指定されたICAOコードの現在有効なNOTAM一覧を取得する。"""
 
 
-def parse_notam_datetime(value: str | None) -> tuple[str | None, bool, bool]:
-    """NOTAMの日時表現（YYMMDDHHMM / ISO-8601 / PERM / UFN）を正規化する。
+def split_icao_codes(icao_spec: str) -> list[str]:
+    """カンマや空白区切りのICAO指定を重複なしの正規化リストへ分解する。"""
+    seen: set[str] = set()
+    codes: list[str] = []
+    for part in re.split(r"[,\s]+", icao_spec.upper().strip()):
+        code = part.strip()
+        if code and code not in seen:
+            seen.add(code)
+            codes.append(code)
+    return codes
 
-    Returns:
-        (normalized_utc_iso_or_token, is_est, is_permanent)
-    """
+
+def _sanitize_raw_fragment(text: str) -> str:
+    """生テキスト内のHTMLタグやJS残骸を取り除き、改行・空白を整える。"""
+    cleaned = text.replace(r"\/", "/").replace(r"\'", "'").replace(r'\"', '"')
+    cleaned = cleaned.replace(r"\r\n", "\n").replace(r"\n", "\n").replace(r"\r", "\n")
+    cleaned = re.sub(r"<br\s*/?>", "\n", cleaned, flags=re.I)
+    cleaned = html.unescape(cleaned).replace("\u00a0", " ")
+    cleaned = _JS_TAIL_NOISE_RE.sub("", cleaned)
+    cleaned = _HTML_TAG_RE.sub(" ", cleaned)
+    lines = [" ".join(line.split()) for line in cleaned.splitlines()]
+    return "\n".join(line for line in lines if line)
+
+
+def parse_notam_datetime(value: str | None) -> tuple[str | None, bool, bool]:
+    """NOTAMの日時表現（YYMMDDHHMM / ISO-8601 / PERM / UFN）を正規化する。"""
     if not value:
         return None, False, False
 
-    text = value.strip().upper()
+    raw_clean = _sanitize_raw_fragment(value).strip()
+    token_match = _PERIOD_TOKEN_RE.match(raw_clean)
+    text = (token_match.group(1) if token_match else raw_clean).strip().upper()
+
     if text in {"PERM", "PERMANENT"}:
         return "PERM", False, True
     if text == "UFN":
@@ -65,10 +94,9 @@ def parse_notam_datetime(value: str | None) -> tuple[str | None, bool, bool]:
             dt = datetime(year, int(mm), int(dd), int(hh), int(minute), tzinfo=timezone.utc)
             return dt.isoformat().replace("+00:00", "Z"), is_est, False
         except ValueError:
-            return value.strip(), is_est, False
+            return text, is_est, False
 
-    # ISO-8601 形式のチェック（Z や +00:00 を含み得る）
-    iso_candidate = value.strip()
+    iso_candidate = raw_clean
     if iso_candidate.endswith("Z"):
         iso_candidate_norm = iso_candidate[:-1] + "+00:00"
     else:
@@ -81,7 +109,7 @@ def parse_notam_datetime(value: str | None) -> tuple[str | None, bool, bool]:
             dt = dt.astimezone(timezone.utc)
         return dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"), is_est, False
     except ValueError:
-        return value.strip(), is_est, False
+        return text, is_est, False
 
 
 def _extract_icao_items(raw_text: str) -> dict[str, str]:
@@ -105,7 +133,7 @@ def parse_raw_icao_notam(
     notam_id_hint: str | None = None,
 ) -> NotamRecord:
     """ICAOフォーマットの生NOTAM文字列を NotamRecord へパースする。"""
-    cleaned = raw_text.strip()
+    cleaned = _sanitize_raw_fragment(raw_text)
     if cleaned.startswith("(") and cleaned.endswith(")"):
         cleaned = cleaned[1:-1].strip()
     items = _extract_icao_items(cleaned)
@@ -123,7 +151,8 @@ def parse_raw_icao_notam(
             notam_type = token
             break
 
-    icao = items.get("A", "").split()[0].upper() if items.get("A") else default_icao.upper()
+    default_single = split_icao_codes(default_icao)[0] if split_icao_codes(default_icao) else ""
+    icao = items.get("A", "").split()[0].upper() if items.get("A") else default_single
 
     q_code = None
     lower_limit = items.get("F")
@@ -165,7 +194,6 @@ def parse_structured_item(item: dict[str, Any], default_icao: str, source: str) 
     notam_id = str(item.get("notam_id") or item.get("id") or item.get("number") or "").strip()
     icao = str(item.get("icao") or item.get("location") or default_icao).upper().strip()
 
-    # 生NOTAM文字列があり、詳細フィールドが欠けている場合はパーサーで補完する
     parsed_raw = parse_raw_icao_notam(raw_text, default_icao=icao, source=source, notam_id_hint=notam_id or None) if raw_text else None
 
     valid_from_raw = item.get("valid_from") or item.get("effectiveStart")
@@ -221,14 +249,15 @@ def parse_structured_item(item: dict[str, Any], default_icao: str, source: str) 
 
 def parse_notam_payload(payload: Any, icao: str, source: str) -> list[NotamRecord]:
     """任意のJSON/テキストレスポンスから対象ICAOの NotamRecord リストを抽出する。"""
-    target_icao = icao.upper().strip()
+    target_codes = set(split_icao_codes(icao))
+    default_single = split_icao_codes(icao)[0] if split_icao_codes(icao) else ""
     records: list[NotamRecord] = []
 
     if isinstance(payload, str):
         blocks = [blk.strip() for blk in re.split(r"\n\s*\n", payload) if blk.strip()]
         for block in blocks:
-            rec = parse_raw_icao_notam(block, default_icao=target_icao, source=source)
-            if rec.icao == target_icao:
+            rec = parse_raw_icao_notam(block, default_icao=default_single, source=source)
+            if not target_codes or rec.icao in target_codes:
                 records.append(rec)
         return records
 
@@ -249,18 +278,18 @@ def parse_notam_payload(payload: Any, icao: str, source: str) -> list[NotamRecor
 
     for entry in items:
         if isinstance(entry, str):
-            rec = parse_raw_icao_notam(entry, default_icao=target_icao, source=source)
+            rec = parse_raw_icao_notam(entry, default_icao=default_single, source=source)
         elif isinstance(entry, dict):
-            # FAA GeoJSON のネスト構造にも対応
             if "properties" in entry and isinstance(entry["properties"], dict):
-                rec = _parse_faa_geojson_feature(entry, default_icao=target_icao, source=source)
+                rec = _parse_faa_geojson_feature(entry, default_icao=default_single, source=source)
             else:
-                rec = parse_structured_item(entry, default_icao=target_icao, source=source)
+                rec = parse_structured_item(entry, default_icao=default_single, source=source)
         else:
             continue
 
-        if not rec.icao or rec.icao == target_icao:
-            rec.icao = target_icao
+        if not rec.icao:
+            rec.icao = default_single
+        if not target_codes or rec.icao in target_codes:
             records.append(rec)
 
     return records
@@ -329,15 +358,18 @@ class MockFileFetcher(NotamFetcher):
         return candidate
 
     def fetch(self, icao: str) -> list[NotamRecord]:
-        path = self._resolve_path(icao)
-        if not path.is_file():
-            raise NotamFetchError(f"モックファイルが見つかりません: {path}")
-
-        content = path.read_text(encoding="utf-8")
-        if path.suffix.lower() == ".json":
-            payload = json.loads(content)
-            return parse_notam_payload(payload, icao=icao, source=f"mock:{path.name}")
-        return parse_notam_payload(content, icao=icao, source=f"mock:{path.name}")
+        records: list[NotamRecord] = []
+        for code in split_icao_codes(icao):
+            path = self._resolve_path(code)
+            if not path.is_file():
+                raise NotamFetchError(f"モックファイルが見つかりません: {path}")
+            content = path.read_text(encoding="utf-8")
+            if path.suffix.lower() == ".json":
+                payload = json.loads(content)
+                records.extend(parse_notam_payload(payload, icao=code, source=f"mock:{path.name}"))
+            else:
+                records.extend(parse_notam_payload(content, icao=code, source=f"mock:{path.name}"))
+        return records
 
 
 class FaaApiFetcher(NotamFetcher):
@@ -357,13 +389,12 @@ class FaaApiFetcher(NotamFetcher):
         self.page_size = page_size
         self.timeout = timeout
 
-    def fetch(self, icao: str) -> list[NotamRecord]:
+    def _fetch_single(self, code: str) -> list[NotamRecord]:
         if not self.client_id or not self.client_secret:
             raise NotamFetchError(
                 "FAA API を使用するには FAA_CLIENT_ID と FAA_CLIENT_SECRET の設定が必要です。"
             )
 
-        code = icao.upper().strip()
         all_records: list[NotamRecord] = []
         page_num = 1
 
@@ -406,6 +437,12 @@ class FaaApiFetcher(NotamFetcher):
 
         return all_records
 
+    def fetch(self, icao: str) -> list[NotamRecord]:
+        records: list[NotamRecord] = []
+        for code in split_icao_codes(icao):
+            records.extend(self._fetch_single(code))
+        return records
+
 
 class HttpJsonFetcher(NotamFetcher):
     """任意の外部APIや自作プロキシからJSON/テキストでNOTAMを取得する汎用Fetcher。"""
@@ -420,11 +457,10 @@ class HttpJsonFetcher(NotamFetcher):
         self.headers = headers or {}
         self.timeout = timeout
 
-    def fetch(self, icao: str) -> list[NotamRecord]:
+    def _fetch_single(self, code: str) -> list[NotamRecord]:
         if not self.url_template:
             raise NotamFetchError("http_json.url_template (または NOTAM_HTTP_URL) が未設定です。")
 
-        code = icao.upper().strip()
         url = self.url_template.replace("{icao}", code.lower()).replace("{ICAO}", code)
         req_headers = {"Accept": "application/json, text/plain", "User-Agent": "notam-discord-notifier/0.1"}
         req_headers.update(self.headers)
@@ -445,6 +481,12 @@ class HttpJsonFetcher(NotamFetcher):
             return parse_notam_payload(payload, icao=code, source="http_json")
         return parse_notam_payload(raw_body, icao=code, source="http_text")
 
+    def fetch(self, icao: str) -> list[NotamRecord]:
+        records: list[NotamRecord] = []
+        for code in split_icao_codes(icao):
+            records.extend(self._fetch_single(code))
+        return records
+
 
 _TOKYO_ARTICLE_RE = re.compile(r'<article\b[^>]*class="[^"]*\blcard\b[^"]*"[^>]*>.*?</article>', re.S)
 _TOKYO_LOC_RE = re.compile(r'data-loc="([^"]+)"')
@@ -458,13 +500,14 @@ def parse_notam_tokyo_html(
     source: str = "notam_tokyo",
 ) -> list[NotamRecord]:
     """notam.tokyo の飛行場HTMLページから原文NOTAMを抽出して NotamRecord へ変換する。"""
-    target_icao = icao.upper().strip()
+    target_codes = set(split_icao_codes(icao))
+    default_single = split_icao_codes(icao)[0] if split_icao_codes(icao) else ""
     records: list[NotamRecord] = []
 
     for article in _TOKYO_ARTICLE_RE.findall(html_text):
         loc_match = _TOKYO_LOC_RE.search(article)
         card_loc = loc_match.group(1).upper().strip() if loc_match else ""
-        if card_loc and card_loc != target_icao:
+        if card_loc and target_codes and card_loc not in target_codes:
             continue
 
         raw_blocks: list[str] = []
@@ -477,10 +520,10 @@ def parse_notam_tokyo_html(
             unescaped = html.unescape(block).strip()
             if not unescaped:
                 continue
-            rec = parse_raw_icao_notam(unescaped, default_icao=target_icao, source=source)
-            if card_loc == target_icao or not rec.icao:
-                rec.icao = target_icao
-            if rec.icao == target_icao:
+            rec = parse_raw_icao_notam(unescaped, default_icao=card_loc or default_single, source=source)
+            if card_loc and not rec.icao:
+                rec.icao = card_loc
+            if not target_codes or rec.icao in target_codes:
                 records.append(rec)
 
     return records
@@ -550,12 +593,10 @@ class NotamTokyoFetcher(NotamFetcher):
 
         raise NotamFetchError(f"notam.tokyo 取得がリトライ上限に達しました: {url}")
 
-    def fetch(self, icao: str) -> list[NotamRecord]:
-        code = icao.upper().strip()
+    def _fetch_single(self, code: str) -> list[NotamRecord]:
         primary_url = f"{self.base_url}/kuko/{code.lower()}/"
         html_text = self._get_html(primary_url)
 
-        # 個別空港ページが無いコード（例: RJTA, RJAK 等）は /kuko/sonota/ へフォールバック
         if html_text is None:
             fallback_url = f"{self.base_url}/kuko/sonota/"
             html_text = self._get_html(fallback_url)
@@ -565,12 +606,183 @@ class NotamTokyoFetcher(NotamFetcher):
 
         return parse_notam_tokyo_html(html_text, icao=code, source="notam_tokyo")
 
+    def fetch(self, icao: str) -> list[NotamRecord]:
+        records: list[NotamRecord] = []
+        for code in split_icao_codes(icao):
+            records.extend(self._fetch_single(code))
+        return records
+
+
+_SKYINFO_DD_RE = re.compile(
+    r'<dd\b[^>]*id="dd_([^"]+)"[^>]*>(.*?)(?:<\\/dd>|<dt\b)',
+    re.S | re.I,
+)
+_SKYINFO_NOTAM_START_RE = re.compile(r"\(([A-Z]\d{4}/\d{2}\s+NOTAM[NRC]\b)")
+
+
+def _unescape_skyinfo_js_html(fragment: str) -> str:
+    """map_notam.html のJS文字列リテラル内エスケープとHTMLタグを復元する。"""
+    return _sanitize_raw_fragment(fragment)
+
+
+def _extract_single_notam_block(cleaned: str, start_idx: int) -> str:
+    """開始位置以降の (...) NOTAMブロックを末尾の閉じ括弧まで切り出す。"""
+    sub = cleaned[start_idx:].strip()
+    last_paren = sub.rfind(")")
+    if last_paren != -1:
+        return sub[: last_paren + 1].strip()
+    return sub
+
+
+def parse_skyinfo_script(
+    script_text: str,
+    icao: str,
+    source: str = "skyinfo",
+) -> list[NotamRecord]:
+    """skyInfo.jp の map_notam.html レスポンスから対象ICAOの NotamRecord を抽出する。"""
+    target_codes = set(split_icao_codes(icao))
+    default_single = split_icao_codes(icao)[0] if split_icao_codes(icao) else ""
+    records: list[NotamRecord] = []
+    seen_keys: set[tuple[str, str]] = set()
+
+    dd_matches = list(_SKYINFO_DD_RE.finditer(script_text))
+    for match in dd_matches:
+        elem_id = match.group(1).strip().upper()
+        cleaned = _unescape_skyinfo_js_html(match.group(2))
+        if not cleaned:
+            continue
+
+        start_match = _SKYINFO_NOTAM_START_RE.search(cleaned)
+        raw_candidate = (
+            _extract_single_notam_block(cleaned, start_match.start())
+            if start_match
+            else cleaned
+        )
+
+        elem_icao = ""
+        hint_id: str | None = None
+        if len(elem_id) >= 4 and elem_id[:4].isalpha():
+            elem_icao = elem_id[:4]
+            id_m = _NOTAM_ID_RE.search(elem_id[4:])
+            if id_m:
+                hint_id = id_m.group(1)
+
+        rec = parse_raw_icao_notam(
+            raw_candidate,
+            default_icao=elem_icao or default_single,
+            source=source,
+            notam_id_hint=hint_id,
+        )
+        if not rec.icao:
+            rec.icao = elem_icao or default_single
+
+        key = (rec.icao, rec.notam_id)
+        if (not target_codes or rec.icao in target_codes) and key not in seen_keys:
+            seen_keys.add(key)
+            records.append(rec)
+
+    return records
+
+
+class SkyinfoFetcher(NotamFetcher):
+    """skyInfo.jp の map_notam.html からNOTAMを取得するFetcher。"""
+
+    def __init__(
+        self,
+        base_url: str = "https://www.skyinfo.jp",
+        referer: str = "https://www.skyinfo.jp/",
+        user_agent: str = "Mozilla/5.0 (compatible; notam-discord-notifier/0.2)",
+        bairitsu: str = "1",
+        timeout: int = 15,
+        min_interval_seconds: float = 1.5,
+        max_retries: int = 2,
+    ) -> None:
+        self.base_url = base_url.rstrip("/")
+        self.referer = referer
+        self.user_agent = user_agent
+        self.bairitsu = bairitsu
+        self.timeout = timeout
+        self.min_interval_seconds = max(0.0, min_interval_seconds)
+        self.max_retries = max(1, max_retries)
+        self._last_request_ts: float | None = None
+
+    def _wait_politely(self) -> None:
+        if self._last_request_ts is None or self.min_interval_seconds <= 0:
+            return
+        elapsed = time.monotonic() - self._last_request_ts
+        remaining = self.min_interval_seconds - elapsed
+        if remaining > 0:
+            time.sleep(remaining)
+
+    def _get_script(self, icao: str) -> str:
+        code = icao.upper().strip()
+        query = urllib.parse.urlencode(
+            {
+                "notamLocations": code,
+                "no": "",
+                "bairitsu": self.bairitsu,
+            }
+        )
+        url = f"{self.base_url}/map_notam.html?{query}"
+
+        for attempt in range(1, self.max_retries + 1):
+            self._wait_politely()
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": self.user_agent,
+                    "Referer": self.referer,
+                    "Accept": "*/*",
+                    "Accept-Language": "ja,en;q=0.8",
+                },
+                method="GET",
+            )
+            self._last_request_ts = time.monotonic()
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                    return resp.read().decode("utf-8", errors="replace")
+            except urllib.error.HTTPError as exc:
+                if exc.code in {429, 500, 502, 503, 504} and attempt < self.max_retries:
+                    retry_after = exc.headers.get("Retry-After", "")
+                    try:
+                        wait_sec = min(float(retry_after), 30.0)
+                    except ValueError:
+                        wait_sec = max(self.min_interval_seconds, float(2 ** (attempt - 1)))
+                    time.sleep(wait_sec)
+                    continue
+                detail = exc.read().decode("utf-8", errors="replace")
+                raise NotamFetchError(f"skyInfo.jp HTTPエラー ({exc.code}): {detail[:200]}") from exc
+            except urllib.error.URLError as exc:
+                if attempt < self.max_retries:
+                    time.sleep(max(self.min_interval_seconds, float(2 ** (attempt - 1))))
+                    continue
+                raise NotamFetchError(f"skyInfo.jp 接続エラー: {exc.reason}") from exc
+
+        raise NotamFetchError(f"skyInfo.jp 取得がリトライ上限に達しました: {url}")
+
+    def fetch(self, icao: str) -> list[NotamRecord]:
+        all_records: list[NotamRecord] = []
+        for code in split_icao_codes(icao):
+            script_text = self._get_script(code)
+            all_records.extend(parse_skyinfo_script(script_text, icao=code, source="skyinfo"))
+        return all_records
+
 
 def build_fetcher(config: AppConfig, mock_file_override: str | None = None) -> NotamFetcher:
     """設定に応じた NotamFetcher インスタンスを生成する。"""
     source = config.source.lower().strip()
     if source == "mock":
         return MockFileFetcher(mock_file_override or config.mock_file)
+    if source == "skyinfo":
+        return SkyinfoFetcher(
+            base_url=config.skyinfo.base_url,
+            referer=config.skyinfo.referer,
+            user_agent=config.skyinfo.user_agent,
+            bairitsu=config.skyinfo.bairitsu,
+            timeout=config.skyinfo.timeout_seconds,
+            min_interval_seconds=config.skyinfo.min_interval_seconds,
+            max_retries=config.skyinfo.max_retries,
+        )
     if source == "notam_tokyo":
         return NotamTokyoFetcher(
             base_url=config.notam_tokyo.base_url,
@@ -592,5 +804,5 @@ def build_fetcher(config: AppConfig, mock_file_override: str | None = None) -> N
             headers=config.http_json.headers,
         )
     raise ValueError(
-        f"未対応のデータ取得ソースです: {config.source} (mock / notam_tokyo / faa_api / http_json)"
+        f"未対応のデータ取得ソースです: {config.source} (skyinfo / mock / notam_tokyo / faa_api / http_json)"
     )

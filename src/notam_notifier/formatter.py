@@ -330,6 +330,15 @@ def _change_label_ja(item: DiffItem) -> str:
     return f"【更新（{detail}）】"
 
 
+def _is_acrobatic_notam(notam, ja_body: str = "") -> bool:
+    haystack = " ".join([
+        getattr(notam, "body", "") or "",
+        getattr(notam, "raw_text", "") or "",
+        ja_body or "",
+    ]).lower()
+    return "acrobatic" in haystack
+
+
 def format_diff_item_embed(
     item: DiffItem,
     airfield_display_name: str,
@@ -338,13 +347,14 @@ def format_diff_item_embed(
 ) -> dict[str, Any]:
     """1件の差分（または定期まとめ項目）をDiscord Embedオブジェクトへ整形する。"""
     notam = item.notam
+    ja_body = translate_notam_body_ja(notam.body)
     if digest_mode:
-        badge = "【有効】"
-        color = 0x3498DB
+        badge = "🚨 【ACROBATIC】【有効】" if _is_acrobatic_notam(notam, ja_body) else "【有効】"
+        color = 0xE74C3C if _is_acrobatic_notam(notam, ja_body) else 0x3498DB
         type_label = "【有効中（定時まとめ）】"
     else:
-        badge = "【新規】" if item.change_type == "new" else "【更新】"
-        color = 0x2ECC71 if item.change_type == "new" else 0xF39C12
+        badge = ("🚨 【ACROBATIC】【新規】" if item.change_type == "new" else "🚨 【ACROBATIC】【更新】") if _is_acrobatic_notam(notam, ja_body) else ("【新規】" if item.change_type == "new" else "【更新】")
+        color = 0xE74C3C if _is_acrobatic_notam(notam, ja_body) else (0x2ECC71 if item.change_type == "new" else 0xF39C12)
         type_label = _change_label_ja(item)
 
     period_value = format_period_text(notam, tz_name=tz_name)
@@ -362,14 +372,13 @@ def format_diff_item_embed(
         )
         period_value += f"\n（変更前終了: {prev_end}）"
 
-    ja_body = translate_notam_body_ja(notam.body)
     raw_block = f"```text\n{_truncate(notam.raw_text, 980)}\n```"
 
     fields: list[dict[str, Any]] = [
         {"name": "飛行場", "value": airfield_display_name, "inline": True},
         {"name": "種別", "value": type_label, "inline": True},
         {"name": "有効期間", "value": _truncate(period_value, 1024), "inline": False},
-        {"name": "内容（日本語整形）", "value": _truncate(ja_body, 1024), "inline": False},
+        {"name": "内容（日本語整形）", "value": _truncate(f"**{ja_body}**" if _is_acrobatic_notam(notam, ja_body) else ja_body, 1024), "inline": False},
         {"name": "原文 (RAW)", "value": _truncate(raw_block, 1024), "inline": False},
     ]
 

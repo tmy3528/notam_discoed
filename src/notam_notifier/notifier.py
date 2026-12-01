@@ -28,34 +28,42 @@ class DiscordNotifier:
         self.timeout = timeout
         self.max_retries = max_retries
 
-    def send_payloads(self, payloads: list[dict[str, Any]]) -> int:
+    def send_payloads(
+        self,
+        payloads: list[dict[str, Any]],
+        webhook_url: str | None = None,
+        label: str | None = None,
+    ) -> int:
         """ペイロード一覧を順番に送信する。0件の場合は何も送信せず 0 を返す。"""
         if not payloads:
             return 0
 
+        target_url = (webhook_url if webhook_url is not None else self.webhook_url).strip()
+
         if self.dry_run:
+            tag = f" [{label}]" if label else ""
             for idx, payload in enumerate(payloads, start=1):
-                print(f"[DRY-RUN] Discord通知ペイロード ({idx}/{len(payloads)}):")
+                print(f"[DRY-RUN]{tag} Discord通知ペイロード ({idx}/{len(payloads)}):")
                 print(json.dumps(payload, ensure_ascii=False, indent=2))
             return len(payloads)
 
-        if not self.webhook_url:
+        if not target_url:
             raise DiscordNotifyError(
                 "DISCORD_WEBHOOK_URL が未設定です。環境変数・config.json・--webhook-url のいずれかで指定してください。"
             )
 
         sent = 0
         for payload in payloads:
-            self._post_with_retry(payload)
+            self._post_with_retry(payload, target_url=target_url)
             sent += 1
         return sent
 
-    def _post_with_retry(self, payload: dict[str, Any]) -> None:
+    def _post_with_retry(self, payload: dict[str, Any], target_url: str) -> None:
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
 
         for attempt in range(1, self.max_retries + 1):
             req = urllib.request.Request(
-                self.webhook_url,
+                target_url,
                 data=data,
                 headers={
                     "Content-Type": "application/json",

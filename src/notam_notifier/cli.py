@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .config import AppConfig, load_config
 from .diff import detect_diff
-from .fetcher import NotamFetcher, build_fetcher
+from .fetcher import NotamFetcher, build_fetcher, split_icao_codes
 from .formatter import build_discord_payloads
 from .models import DiffResult
 from .notifier import DiscordNotifier
@@ -39,7 +39,6 @@ def resolve_target_icao(
     if cli_icao:
         return cli_icao.upper().strip()
 
-    # config.json の icao が前回記録から変更されていた場合はそちらを優先する
     if state.last_config_icao is not None and config.icao != state.last_config_icao:
         return config.icao
 
@@ -49,22 +48,25 @@ def resolve_target_icao(
     return config.icao
 
 
-def run_check_once(
+def _run_single_airfield_check(
+    target_icao: str,
     config: AppConfig,
     state_store: StateStore,
     fetcher: NotamFetcher,
     notifier: DiscordNotifier,
-    cli_icao: str | None = None,
     force_baseline_only: bool = False,
     notify_on_switch: bool = False,
     digest_mode: bool = False,
+    preserve_multi_current: str | None = None,
 ) -> CheckOutcome:
-    """NOTAM取得→差分検知→Discord通知→状態保存の1サイクルを実行する。"""
+    """単一ICAOについて NOTAM取得→差分検知→Discord通知→状態保存を実行する。"""
     state = state_store.load()
-    target_icao = resolve_target_icao(config=config, state=state, cli_icao=cli_icao)
-
     previous_icao = state.last_checked_icao
-    is_switch = previous_icao is not None and previous_icao != target_icao
+    is_switch = (
+        preserve_multi_current is None
+        and previous_icao is not None
+        and previous_icao != target_icao
+    )
     is_uninitialized = not state.has_baseline(target_icao)
 
     if digest_mode:
@@ -96,11 +98,12 @@ def run_check_once(
 
     if not digest_mode:
         state.update_snapshot(target_icao, fetched)
+        if preserve_multi_current:
+            state.current_icao = preserve_multi_current
         state.last_config_icao = config.icao
         state_store.save(state)
 
     if diff.is_baseline_only:
-        reason = "baseline_only"
         logger.info(
             "ベースライン保存のみ完了（通知スキップ）: %s (%d件をスナップショット保存)",
             target_icao,
@@ -110,7 +113,7 @@ def run_check_once(
             icao=target_icao,
             diff=diff,
             sent_messages=0,
-            skipped_notification_reason=reason,
+            skipped_notification_reason="baseline_only",
         )
 
     if not diff.has_changes:
@@ -129,7 +132,12 @@ def run_check_once(
         tz_name=config.timezone,
         digest_mode=digest_mode,
     )
-    sent = notifier.send_payloads(payloads)
+    target_webhook = config.get_webhook_url_for_icao(target_icao)
+    sent = notifier.send_payloads(
+        payloads,
+        webhook_url=target_webhook,
+        label=target_icao,
+    )
     logger.info(
         "Discord通知完了: %s (件数=%d件, 送信メッセージ=%d件, digest=%s)",
         target_icao,
@@ -138,6 +146,79 @@ def run_check_once(
         digest_mode,
     )
     return CheckOutcome(icao=target_icao, diff=diff, sent_messages=sent)
+
+
+def run_check_once(
+    config: AppConfig,
+    state_store: StateStore,
+    fetcher: NotamFetcher,
+    notifier: DiscordNotifier,
+    cli_icao: str | None = None,
+    force_baseline_only: bool = False,
+    notify_on_switch: bool = False,
+    digest_mode: bool = False,
+) -> CheckOutcome:
+    """NOTAM取得→差分検知→Discord通知→状態保存の1サイクルを実行する（複数ICAO対応）。"""
+    state = state_store.load()
+    raw_target = resolve_target_icao(config=config, state=state, cli_icao=cli_icao)
+    codes = split_icao_codes(raw_target)
+    if not codes:
+        codes = [config.icao.upper().strip()]
+
+    if len(codes) == 1:
+        return _run_single_airfield_check(
+            target_icao=codes[0],
+            config=config,
+            state_store=state_store,
+            fetcher=fetcher,
+            notifier=notifier,
+            force_baseline_only=force_baseline_only,
+            notify_on_switch=notify_on_switch,
+            digest_mode=digest_mode,
+        )
+
+    joined_codes = ",".join(codes)
+    merged_items = []
+    total_fetched = 0
+    total_sent = 0
+    all_baseline = True
+
+    for code in codes:
+        outcome = _run_single_airfield_check(
+            target_icao=code,
+            config=config,
+            state_store=state_store,
+            fetcher=fetcher,
+            notifier=notifier,
+            force_baseline_only=force_baseline_only,
+            notify_on_switch=notify_on_switch,
+            digest_mode=digest_mode,
+            preserve_multi_current=joined_codes,
+        )
+        merged_items.extend(outcome.diff.items)
+        total_fetched += outcome.diff.total_fetched
+        total_sent += outcome.sent_messages
+        if not outcome.diff.is_baseline_only:
+            all_baseline = False
+
+    combined_diff = DiffResult(
+        icao=joined_codes,
+        items=merged_items,
+        total_fetched=total_fetched,
+        is_baseline_only=all_baseline,
+    )
+    skip_reason = None
+    if all_baseline:
+        skip_reason = "baseline_only"
+    elif not combined_diff.has_changes:
+        skip_reason = "no_changes"
+
+    return CheckOutcome(
+        icao=joined_codes,
+        diff=combined_diff,
+        sent_messages=total_sent,
+        skipped_notification_reason=skip_reason,
+    )
 
 
 def switch_airfield(
@@ -150,7 +231,8 @@ def switch_airfield(
     notify: bool = False,
 ) -> CheckOutcome | None:
     """監視対象空港を切り替え、必要に応じてベースライン取得を行う。"""
-    code = new_icao.upper().strip()
+    codes = split_icao_codes(new_icao)
+    code = ",".join(codes) if codes else new_icao.upper().strip()
     state = state_store.load()
     old_icao = state.current_icao or state.last_checked_icao or config.icao
     state.current_icao = code
@@ -182,7 +264,7 @@ def build_parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--config", default="config.json", help="設定JSONファイルのパス (既定: config.json)")
     common.add_argument("--state-file", default=None, help="状態JSONファイルのパスを上書き")
-    common.add_argument("--source", default=None, choices=["mock", "notam_tokyo", "faa_api", "http_json"], help="NOTAM取得ソースを上書き")
+    common.add_argument("--source", default=None, choices=["skyinfo", "mock", "notam_tokyo", "faa_api", "http_json"], help="NOTAM取得ソースを上書き")
     common.add_argument("--mock-file", default=None, help="モックJSON/TXTファイルパス（または {icao} テンプレート）を上書き")
     common.add_argument("--webhook-url", default=None, help="Discord Webhook URL を上書き")
     common.add_argument("--dry-run", action="store_true", help="Discordへ実送信せず標準出力へJSON表示する")
@@ -195,7 +277,7 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command")
 
     run_parser = subparsers.add_parser("run", parents=[common], help="NOTAMチェックを実行する（既定コマンド）")
-    run_parser.add_argument("--icao", default=None, help="監視する飛行場ICAOコード (例: RJAH, RJNH)")
+    run_parser.add_argument("--icao", default=None, help="監視する飛行場ICAOコード (例: RJAH, RJNH または RJAH,RJNH,RJNG)")
     run_parser.add_argument("--loop", action="store_true", help="指定間隔ごとにループ実行する")
     run_parser.add_argument("--interval", type=int, default=None, help="ループ実行時の待機秒数 (既定: 3600秒)")
     run_parser.add_argument("--baseline-only", action="store_true", help="今回取得分をベースラインとして保存し通知をスキップする")
@@ -238,7 +320,6 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     raw_argv = list(sys.argv[1:] if argv is None else argv)
 
-    # サブコマンド省略時（例: `python main.py --dry-run`）は `run` として扱う
     known_commands = {"run", "switch", "status"}
     if not raw_argv or (raw_argv[0] not in known_commands and raw_argv[0] not in {"-h", "--help"}):
         raw_argv = ["run", *raw_argv]
@@ -253,7 +334,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "status":
         state = state_store.load()
         active = resolve_target_icao(config=config, state=state)
-        print(f"現在の監視対象: {config.get_airfield_display_name(active)}")
+        active_labels = [config.get_airfield_display_name(c) for c in split_icao_codes(active)]
+        print(f"現在の監視対象: {', '.join(active_labels) if active_labels else active}")
         print(f"取得ソース: {config.source}")
         print(f"状態ファイル: {Path(config.state_file)}")
         print(f"最終更新 (UTC): {state.updated_at or '未実行'}")
@@ -279,7 +361,6 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
-    # command == "run"
     fetcher = build_fetcher(config)
     notifier = DiscordNotifier(webhook_url=config.discord_webhook_url, dry_run=args.dry_run)
     interval = args.interval if args.interval is not None else config.interval_seconds
@@ -301,7 +382,6 @@ def main(argv: list[str] | None = None) -> int:
     try:
         while True:
             try:
-                # ループ中に config.json の空港変更を反映できるよう毎回設定を読み直す
                 loop_config = _apply_common_overrides(load_config(config_path=args.config), args)
                 loop_fetcher = build_fetcher(loop_config)
                 loop_notifier = DiscordNotifier(

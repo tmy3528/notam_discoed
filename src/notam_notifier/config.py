@@ -14,6 +14,7 @@ DEFAULT_AIRFIELD_NAMES: dict[str, str] = {
     "RJNG": "岐阜基地",
     "RJNK": "小松基地（小松空港）",
     "RJNA": "名古屋飛行場（小牧基地）",
+    "RJNS": "静浜基地",
     "RJTY": "横田基地",
     "RJTA": "厚木基地",
     "RJSM": "三沢基地（三沢空港）",
@@ -71,21 +72,36 @@ class NotamTokyoConfig:
 
 
 @dataclass(slots=True)
+class SkyinfoConfig:
+    """skyInfo.jp の map_notam.html 取得設定。"""
+
+    base_url: str = "https://www.skyinfo.jp"
+    referer: str = "https://www.skyinfo.jp/"
+    user_agent: str = "Mozilla/5.0 (compatible; notam-discord-notifier/0.2)"
+    bairitsu: str = "1"
+    timeout_seconds: int = 15
+    min_interval_seconds: float = 1.5
+    max_retries: int = 2
+
+
+@dataclass(slots=True)
 class AppConfig:
     """アプリケーション全体の設定。"""
 
     icao: str = "RJAH"
-    source: str = "mock"
+    source: str = "skyinfo"
     mock_file: str = "samples/rjah_initial.json"
     state_file: str = "data/state.json"
     interval_seconds: int = 3600
     baseline_on_switch: bool = True
     discord_webhook_url: str = ""
+    discord_webhooks_by_icao: dict[str, str] = field(default_factory=dict)
     timezone: str = "Asia/Tokyo"
     airfields: dict[str, str] = field(default_factory=lambda: dict(DEFAULT_AIRFIELD_NAMES))
     faa_api: FaaApiConfig = field(default_factory=FaaApiConfig)
     http_json: HttpJsonConfig = field(default_factory=HttpJsonConfig)
     notam_tokyo: NotamTokyoConfig = field(default_factory=NotamTokyoConfig)
+    skyinfo: SkyinfoConfig = field(default_factory=SkyinfoConfig)
 
     def get_airfield_display_name(self, icao: str) -> str:
         """ICAOコードに対応する日本語基地名（またはコード）を返す。"""
@@ -94,6 +110,14 @@ class AppConfig:
         if name:
             return f"{name} [{code}]"
         return code
+
+    def get_webhook_url_for_icao(self, icao: str) -> str:
+        """空港コードに対応するWebhook URLを返す（未設定時は既定URLにフォールバック）。"""
+        code = icao.upper().strip()
+        custom = self.discord_webhooks_by_icao.get(code, "").strip()
+        if custom:
+            return custom
+        return self.discord_webhook_url.strip()
 
 
 def load_dotenv_file(dotenv_path: Path) -> None:
@@ -165,8 +189,38 @@ def load_config(
         max_retries=int(os.getenv("NOTAM_TOKYO_MAX_RETRIES", str(tokyo_raw.get("max_retries", 2)))),
     )
 
+    skyinfo_raw = raw_data.get("skyinfo") if isinstance(raw_data.get("skyinfo"), dict) else {}
+    skyinfo_config = SkyinfoConfig(
+        base_url=os.getenv("SKYINFO_BASE_URL", str(skyinfo_raw.get("base_url", "https://www.skyinfo.jp"))).rstrip("/"),
+        referer=os.getenv("SKYINFO_REFERER", str(skyinfo_raw.get("referer", "https://www.skyinfo.jp/"))),
+        user_agent=os.getenv(
+            "SKYINFO_USER_AGENT",
+            str(skyinfo_raw.get("user_agent", "Mozilla/5.0 (compatible; notam-discord-notifier/0.2)")),
+        ),
+        bairitsu=os.getenv("SKYINFO_BAIRITSU", str(skyinfo_raw.get("bairitsu", "1"))),
+        timeout_seconds=int(os.getenv("SKYINFO_TIMEOUT", str(skyinfo_raw.get("timeout_seconds", 15)))),
+        min_interval_seconds=float(os.getenv("SKYINFO_MIN_INTERVAL", str(skyinfo_raw.get("min_interval_seconds", 1.5)))),
+        max_retries=int(os.getenv("SKYINFO_MAX_RETRIES", str(skyinfo_raw.get("max_retries", 2)))),
+    )
+
+    webhooks_by_icao: dict[str, str] = {}
+    raw_webhooks = raw_data.get("discord_webhooks_by_icao")
+    if isinstance(raw_webhooks, dict):
+        for k, v in raw_webhooks.items():
+            code = str(k).upper().strip()
+            url = str(v).strip()
+            if code and url:
+                webhooks_by_icao[code] = url
+
+    # 環境変数 DISCORD_WEBHOOK_URL_RJAH 等でも上書き可能にする
+    for env_key, env_val in os.environ.items():
+        if env_key.startswith("DISCORD_WEBHOOK_URL_") and env_val.strip():
+            code = env_key[len("DISCORD_WEBHOOK_URL_") :].upper().strip()
+            if code:
+                webhooks_by_icao[code] = env_val.strip()
+
     icao = os.getenv("NOTAM_ICAO", str(raw_data.get("icao", "RJAH"))).upper().strip()
-    source = os.getenv("NOTAM_SOURCE", str(raw_data.get("source", "mock"))).strip()
+    source = os.getenv("NOTAM_SOURCE", str(raw_data.get("source", "skyinfo"))).strip()
     mock_file = os.getenv("NOTAM_MOCK_FILE", str(raw_data.get("mock_file", "samples/rjah_initial.json")))
     state_file = os.getenv("NOTAM_STATE_FILE", str(raw_data.get("state_file", "data/state.json")))
     interval_seconds = int(os.getenv("NOTAM_INTERVAL_SECONDS", str(raw_data.get("interval_seconds", 3600))))
@@ -185,9 +239,11 @@ def load_config(
         interval_seconds=interval_seconds,
         baseline_on_switch=baseline_on_switch,
         discord_webhook_url=webhook_url,
+        discord_webhooks_by_icao=webhooks_by_icao,
         timezone=timezone,
         airfields=merged_airfields,
         faa_api=faa_config,
         http_json=http_config,
         notam_tokyo=tokyo_config,
+        skyinfo=skyinfo_config,
     )
