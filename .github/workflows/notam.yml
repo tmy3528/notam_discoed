@@ -2,7 +2,7 @@ name: Monitor NOTAM
 
 on:
   schedule:
-    - cron: "23,53 * * * *"
+    - cron: "30 * * * *"
   workflow_dispatch:
 
 permissions:
