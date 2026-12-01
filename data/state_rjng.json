@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "current_icao": "RJNG",
+  "last_checked_icao": "RJNG",
+  "last_config_icao": "RJNG",
+  "updated_at": "2026-12-01T02:55:31Z",
+  "airfields": {
+    "RJNG": {
+      "last_checked_at": "2026-12-01T02:55:31Z",
+      "notams": {}
+    }
+  }
+}

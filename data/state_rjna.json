@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "current_icao": "RJNA",
+  "last_checked_icao": "RJNA",
+  "last_config_icao": "RJNA",
+  "updated_at": "2026-12-01T02:55:32Z",
+  "airfields": {
+    "RJNA": {
+      "last_checked_at": "2026-12-01T02:55:32Z",
+      "notams": {
+        "M1563/26": {
+          "notam_id": "M1563/26",
+          "icao": "RJNA",
+          "raw_text": "M1563/26 NOTAMN\nQ)RJJJ/QWDLW/IV/M/AW/000/034/3515N13655E005\nA)RJNA B)2612060030 C)2612060500\nE)BOMB DISPOSAL:\nALERT AREA: RADIUS 300M CENTER 351020N1365524E \n(NAGOYA-SHI IN AICHI)\nDISPOSAL PSN: 351020N1365524E\nF)SFC G)3321FT AMSL",
+          "body": "BOMB DISPOSAL: ALERT AREA: RADIUS 300M CENTER 351020N1365524E (NAGOYA-SHI IN AICHI) DISPOSAL PSN: 351020N1365524E",
+          "valid_from": "2026-12-06T00:30:00Z",
+          "valid_to": "2026-12-06T05:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QWDLW",
+          "lower_limit": "SFC",
+          "upper_limit": "3321FT AMSL",
+          "notam_type": "NOTAMN",
+          "source": "notam_tokyo",
+          "content_hash": "52bf027799ad1196fa6986e8eb901b90a6da944c3ff5b66b52c02728128390ba"
+        },
+        "M1228/26": {
+          "notam_id": "M1228/26",
+          "icao": "RJNA",
+          "raw_text": "M1228/26 NOTAMR M0850/26\nQ)RJJJ/QOBAW/IV/M/A/000/004/3515N13655E005\nA)RJNA B)2609020357 C)2612010700\nE)OBST DAY MARKING ERASED\nTYPE: POWER LINE TOWER\nPSN: 351957.6N1365431.4E ELEV: 318FT AMSL\n(NIWA-GUN IN AICHI)",
+          "body": "OBST DAY MARKING ERASED TYPE: POWER LINE TOWER PSN: 351957.6N1365431.4E ELEV: 318FT AMSL (NIWA-GUN IN AICHI)",
+          "valid_from": "2026-09-02T03:57:00Z",
+          "valid_to": "2026-12-01T07:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QOBAW",
+          "lower_limit": "000",
+          "upper_limit": "004",
+          "notam_type": "NOTAMR",
+          "source": "notam_tokyo",
+          "content_hash": "db654f4b73ad0eb5f53d29f6b1c185b3f6419832bab036a9b5a798c704ba1e37"
+        },
+        "M1522/26": {
+          "notam_id": "M1522/26",
+          "icao": "RJNA",
+          "raw_text": "M1522/26 NOTAMR M1174/26\nQ)RJJJ/QOLAS/IV/M/A/000/003/3515N13655E005\nA)RJNA B)2611160216 C)2701290800\nE)OBST LGT U/S\nTYPE: POWER LINE TOWER\nPSN: 351230.1N1365240.5E ELEV: 274FT AMSL\n(KIYOSU-SHI IN AICHI)",
+          "body": "OBST LGT U/S TYPE: POWER LINE TOWER PSN: 351230.1N1365240.5E ELEV: 274FT AMSL (KIYOSU-SHI IN AICHI)",
+          "valid_from": "2026-11-16T02:16:00Z",
+          "valid_to": "2027-01-29T08:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QOLAS",
+          "lower_limit": "000",
+          "upper_limit": "003",
+          "notam_type": "NOTAMR",
+          "source": "notam_tokyo",
+          "content_hash": "dabadfe43b508acf7711b58980698f00c94c6f44bb6a806ffd3c82e1263d15cd"
+        }
+      }
+    }
+  }
+}
