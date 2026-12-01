@@ -4,6 +4,15 @@ on:
   schedule:
     - cron: "30 * * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Execution mode (diff or digest)"
+        required: false
+        default: "diff"
+        type: choice
+        options:
+          - diff
+          - digest
 
 permissions:
   contents: write
@@ -11,6 +20,8 @@ permissions:
 jobs:
   check-notam:
     runs-on: ubuntu-latest
+    env:
+      RUN_FLAG: ${{ inputs.mode == 'digest' && '--digest' || '' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,7 +37,7 @@ jobs:
           NOTAM_ICAO: RJAH
           NOTAM_SOURCE: notam_tokyo
           NOTAM_STATE_FILE: data/state.json
-        run: python main.py run
+        run: python main.py run $RUN_FLAG
 
       - name: Check RJNH (Hamamatsu)
         env:
@@ -34,7 +45,7 @@ jobs:
           NOTAM_ICAO: RJNH
           NOTAM_SOURCE: notam_tokyo
           NOTAM_STATE_FILE: data/state_rjnh.json
-        run: python main.py run
+        run: python main.py run $RUN_FLAG
 
       - name: Check RJNG (Gifu)
         env:
@@ -42,7 +53,7 @@ jobs:
           NOTAM_ICAO: RJNG
           NOTAM_SOURCE: notam_tokyo
           NOTAM_STATE_FILE: data/state_rjng.json
-        run: python main.py run
+        run: python main.py run $RUN_FLAG
 
       - name: Check RJNA (Komaki)
         env:
@@ -50,7 +61,7 @@ jobs:
           NOTAM_ICAO: RJNA
           NOTAM_SOURCE: notam_tokyo
           NOTAM_STATE_FILE: data/state_rjna.json
-        run: python main.py run
+        run: python main.py run $RUN_FLAG
 
       - name: Check RJNS (Shizuoka)
         env:
@@ -58,7 +69,7 @@ jobs:
           NOTAM_ICAO: RJNS
           NOTAM_SOURCE: notam_tokyo
           NOTAM_STATE_FILE: data/state_rjns.json
-        run: python main.py run
+        run: python main.py run $RUN_FLAG
 
       - name: Commit updated state if changed
         run: |

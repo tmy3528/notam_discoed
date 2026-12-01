@@ -334,14 +334,26 @@ def format_diff_item_embed(
     item: DiffItem,
     airfield_display_name: str,
     tz_name: str = "Asia/Tokyo",
+    digest_mode: bool = False,
 ) -> dict[str, Any]:
-    """1件の差分をDiscord Embedオブジェクトへ整形する。"""
+    """1件の差分（または定期まとめ項目）をDiscord Embedオブジェクトへ整形する。"""
     notam = item.notam
-    badge = "【新規】" if item.change_type == "new" else "【更新】"
-    color = 0x2ECC71 if item.change_type == "new" else 0xF39C12
+    if digest_mode:
+        badge = "【有効】"
+        color = 0x3498DB
+        type_label = "【有効中（定時まとめ）】"
+    else:
+        badge = "【新規】" if item.change_type == "new" else "【更新】"
+        color = 0x2ECC71 if item.change_type == "new" else 0xF39C12
+        type_label = _change_label_ja(item)
 
     period_value = format_period_text(notam, tz_name=tz_name)
-    if item.change_type == "updated" and item.previous is not None and "period" in item.changed_areas:
+    if (
+        not digest_mode
+        and item.change_type == "updated"
+        and item.previous is not None
+        and "period" in item.changed_areas
+    ):
         prev_end = format_notam_time(
             item.previous.valid_to,
             tz_name=tz_name,
@@ -354,31 +366,11 @@ def format_diff_item_embed(
     raw_block = f"```text\n{_truncate(notam.raw_text, 980)}\n```"
 
     fields: list[dict[str, Any]] = [
-        {
-            "name": "飛行場",
-            "value": airfield_display_name,
-            "inline": True,
-        },
-        {
-            "name": "種別",
-            "value": _change_label_ja(item),
-            "inline": True,
-        },
-        {
-            "name": "有効期間",
-            "value": _truncate(period_value, 1024),
-            "inline": False,
-        },
-        {
-            "name": "内容（日本語整形）",
-            "value": _truncate(ja_body, 1024),
-            "inline": False,
-        },
-        {
-            "name": "原文 (RAW)",
-            "value": _truncate(raw_block, 1024),
-            "inline": False,
-        },
+        {"name": "飛行場", "value": airfield_display_name, "inline": True},
+        {"name": "種別", "value": type_label, "inline": True},
+        {"name": "有効期間", "value": _truncate(period_value, 1024), "inline": False},
+        {"name": "内容（日本語整形）", "value": _truncate(ja_body, 1024), "inline": False},
+        {"name": "原文 (RAW)", "value": _truncate(raw_block, 1024), "inline": False},
     ]
 
     footer_parts = [f"Source: {notam.source}"]
@@ -397,24 +389,29 @@ def build_discord_payloads(
     diff: DiffResult,
     airfield_display_name: str,
     tz_name: str = "Asia/Tokyo",
+    digest_mode: bool = False,
 ) -> list[dict[str, Any]]:
-    """DiffResult から Discord Webhook 送信用ペイロード配列を生成する。
-
-    変更が0件の場合は空リストを返し、完全サイレントとする。
-    """
+    """DiffResult から Discord Webhook 送信用ペイロード配列を生成する。"""
     if not diff.has_changes:
         return []
 
     embeds = [
-        format_diff_item_embed(item, airfield_display_name=airfield_display_name, tz_name=tz_name)
+        format_diff_item_embed(
+            item,
+            airfield_display_name=airfield_display_name,
+            tz_name=tz_name,
+            digest_mode=digest_mode,
+        )
         for item in diff.items
     ]
 
-    new_count = sum(1 for item in diff.items if item.change_type == "new")
-    upd_count = sum(1 for item in diff.items if item.change_type == "updated")
-    summary = f"**{airfield_display_name}** のNOTAMに更新があります（新規: {new_count}件 / 更新: {upd_count}件）"
+    if digest_mode:
+        summary = f"☀️ **【朝9時定期まとめ】{airfield_display_name}** の現在有効なNOTAM一覧（全 {len(diff.items)}件）"
+    else:
+        new_count = sum(1 for item in diff.items if item.change_type == "new")
+        upd_count = sum(1 for item in diff.items if item.change_type == "updated")
+        summary = f"**{airfield_display_name}** のNOTAMに更新があります（新規: {new_count}件 / 更新: {upd_count}件）"
 
-    # Discord API制限: 1リクエスト最大10 Embed / 合計6000文字以内
     payloads: list[dict[str, Any]] = []
     batch: list[dict[str, Any]] = []
     batch_chars = 0

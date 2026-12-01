@@ -57,6 +57,7 @@ def run_check_once(
     cli_icao: str | None = None,
     force_baseline_only: bool = False,
     notify_on_switch: bool = False,
+    digest_mode: bool = False,
 ) -> CheckOutcome:
     """NOTAM取得→差分検知→Discord通知→状態保存の1サイクルを実行する。"""
     state = state_store.load()
@@ -66,19 +67,24 @@ def run_check_once(
     is_switch = previous_icao is not None and previous_icao != target_icao
     is_uninitialized = not state.has_baseline(target_icao)
 
-    if force_baseline_only:
+    if digest_mode:
+        baseline_only = False
+    elif force_baseline_only:
         baseline_only = True
     elif notify_on_switch:
         baseline_only = False
     else:
         baseline_only = (is_switch or is_uninitialized) and config.baseline_on_switch
 
-    logger.info("NOTAM取得開始: 対象=%s (source=%s)", target_icao, config.source)
+    logger.info("NOTAM取得開始: 対象=%s (source=%s, digest=%s)", target_icao, config.source, digest_mode)
     fetched = fetcher.fetch(target_icao)
     logger.info("取得完了: %s 件=%d", target_icao, len(fetched))
 
-    snap = state.get_snapshot(target_icao)
-    previous_map = snap.get_notam_records() if snap is not None else {}
+    if digest_mode:
+        previous_map = {}
+    else:
+        snap = state.get_snapshot(target_icao)
+        previous_map = snap.get_notam_records() if snap is not None else {}
 
     diff = detect_diff(
         icao=target_icao,
@@ -88,9 +94,10 @@ def run_check_once(
         switched_from=previous_icao if is_switch else None,
     )
 
-    state.update_snapshot(target_icao, fetched)
-    state.last_config_icao = config.icao
-    state_store.save(state)
+    if not digest_mode:
+        state.update_snapshot(target_icao, fetched)
+        state.last_config_icao = config.icao
+        state_store.save(state)
 
     if diff.is_baseline_only:
         reason = "baseline_only"
@@ -107,7 +114,7 @@ def run_check_once(
         )
 
     if not diff.has_changes:
-        logger.info("差分なし（新規・更新 0件）のため通知をスキップします: %s", target_icao)
+        logger.info("対象NOTAM 0件のため通知をスキップします: %s", target_icao)
         return CheckOutcome(
             icao=target_icao,
             diff=diff,
@@ -120,13 +127,15 @@ def run_check_once(
         diff=diff,
         airfield_display_name=airfield_name,
         tz_name=config.timezone,
+        digest_mode=digest_mode,
     )
     sent = notifier.send_payloads(payloads)
     logger.info(
-        "Discord通知完了: %s (差分=%d件, 送信メッセージ=%d件)",
+        "Discord通知完了: %s (件数=%d件, 送信メッセージ=%d件, digest=%s)",
         target_icao,
         len(diff.items),
         sent,
+        digest_mode,
     )
     return CheckOutcome(icao=target_icao, diff=diff, sent_messages=sent)
 
@@ -191,6 +200,7 @@ def build_parser() -> argparse.ArgumentParser:
     run_parser.add_argument("--interval", type=int, default=None, help="ループ実行時の待機秒数 (既定: 3600秒)")
     run_parser.add_argument("--baseline-only", action="store_true", help="今回取得分をベースラインとして保存し通知をスキップする")
     run_parser.add_argument("--notify-on-switch", action="store_true", help="初回/空港切替時でも通知をスキップせず送信する")
+    run_parser.add_argument("--digest", action="store_true", help="差分ではなく現在有効な全NOTAMをまとめて通知する")
 
     switch_parser = subparsers.add_parser("switch", parents=[common], help="監視対象空港を切り替える")
     switch_parser.add_argument("icao", help="切り替え先のICAOコード (例: RJNH, RJNG, RJNK)")
@@ -283,6 +293,7 @@ def main(argv: list[str] | None = None) -> int:
             cli_icao=args.icao,
             force_baseline_only=args.baseline_only,
             notify_on_switch=args.notify_on_switch,
+            digest_mode=args.digest,
         )
         return 0
 
