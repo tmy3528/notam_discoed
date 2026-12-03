@@ -372,8 +372,38 @@ def _is_acrobatic_notam(notam, ja_body: str = "") -> bool:
         getattr(notam, "body", "") or "",
         getattr(notam, "raw_text", "") or "",
         ja_body or "",
-    ]).lower()
-    return "acrobatic" in haystack
+    ])
+    lower = haystack.lower()
+    keywords = [
+        "acrobatic",
+        "aerobatic",
+        "air display",
+        "flypast",
+        "flyby",
+        "formation",
+        "demo flt",
+        "mil exer",
+        "military exercise",
+        "high speed",
+        "low level",
+        "low lvl",
+        "pje",
+        "parachute",
+        "using acft",
+        "展示飛行",
+        "曲技飛行",
+        "自屛隊・軍用訓練",
+        "高速飛行",
+        "低空飛行",
+        "パラシュート降下",
+    ]
+    if any(k in lower or k in haystack for k in keywords):
+        return True
+    if re.search(r"\b\d{1,2}(?:F-?\d{1,2}|T-?\d{1,2}|C-?\d{1,2}|UH-?\d{1,2}|CH-?\d{1,2})\b", haystack, re.IGNORECASE):
+        return True
+    if "×" in haystack and "機" in haystack:
+        return True
+    return False
 
 
 def format_diff_item_embed(
