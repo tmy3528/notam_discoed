@@ -3,10 +3,10 @@
   "current_icao": "RJNA",
   "last_checked_icao": "RJNA",
   "last_config_icao": "RJNA",
-  "updated_at": "2026-12-03T10:30:43Z",
+  "updated_at": "2026-12-03T11:30:49Z",
   "airfields": {
     "RJNA": {
-      "last_checked_at": "2026-12-03T10:30:43Z",
+      "last_checked_at": "2026-12-03T11:30:49Z",
       "notams": {
         "M1563/26": {
           "notam_id": "M1563/26",
@@ -58,6 +58,40 @@
           "notam_type": "NOTAMN",
           "source": "notam_tokyo",
           "content_hash": "7a4271218ce662c95ae13cdd824aa654906a8f0634e03d5b08211e6955e411bb"
+        },
+        "M1676/26": {
+          "notam_id": "M1676/26",
+          "icao": "RJNA",
+          "raw_text": "M1676/26 NOTAMN\nQ)RJJJ/QFMAU/IV/BO/A/000/999/3515N13655E005\nA)RJNA B)2612110830 C)2612111220\nE)LOW LVL WS ADVS NOT PROVIDED DUE TO MAINT",
+          "body": "LOW LVL WS ADVS NOT PROVIDED DUE TO MAINT",
+          "valid_from": "2026-12-11T08:30:00Z",
+          "valid_to": "2026-12-11T12:20:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QFMAU",
+          "lower_limit": "000",
+          "upper_limit": "999",
+          "notam_type": "NOTAMN",
+          "source": "notam_tokyo",
+          "content_hash": "7dc1caa4877651df51d9a9d7d1a854f0047b2e708bd10d79e48cbf9a98fb78da"
+        },
+        "M1681/26": {
+          "notam_id": "M1681/26",
+          "icao": "RJNA",
+          "raw_text": "M1681/26 NOTAMN\nQ)RJJJ/QFMAU/IV/BO/A/000/999/3515N13655E005\nA)RJNA B)2612190000 C)2612190700\nE)LOW LVL WS ADVS NOT PROVIDED DUE TO MAINT",
+          "body": "LOW LVL WS ADVS NOT PROVIDED DUE TO MAINT",
+          "valid_from": "2026-12-19T00:00:00Z",
+          "valid_to": "2026-12-19T07:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QFMAU",
+          "lower_limit": "000",
+          "upper_limit": "999",
+          "notam_type": "NOTAMN",
+          "source": "notam_tokyo",
+          "content_hash": "2128fd0a30d4bb93134a0ab32a2c1c836e708fb9614571d01c2ebcb779158737"
         },
         "M1522/26": {
           "notam_id": "M1522/26",
