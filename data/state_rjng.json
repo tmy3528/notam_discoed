@@ -3,11 +3,80 @@
   "current_icao": "RJNG",
   "last_checked_icao": "RJNG",
   "last_config_icao": "RJNG",
-  "updated_at": "2026-12-03T11:30:48Z",
+  "updated_at": "2026-12-03T12:30:41Z",
   "airfields": {
     "RJNG": {
-      "last_checked_at": "2026-12-03T11:30:48Z",
-      "notams": {}
+      "last_checked_at": "2026-12-03T12:30:41Z",
+      "notams": {
+        "I6727/26": {
+          "notam_id": "I6727/26",
+          "icao": "RJNG",
+          "raw_text": "I6727/26 NOTAMN\nQ)RJJJ/QFALT/IV/NBO/A/000/999/3524N13652E005\nA)RJNG B)2612082330 C)2612082335\nE)AD RESTRICTED OPS DUE TO NOISE ABATEMENT\nPROHIBITED: TKOF,LDG,TGL,LOW APCH\nEXC EMERG,HOSP,SAR ACFT",
+          "body": "AD RESTRICTED OPS DUE TO NOISE ABATEMENT PROHIBITED: TKOF,LDG,TGL,LOW APCH EXC EMERG,HOSP,SAR ACFT",
+          "valid_from": "2026-12-08T23:30:00Z",
+          "valid_to": "2026-12-08T23:35:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QFALT",
+          "lower_limit": "000",
+          "upper_limit": "999",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "9a28d92fa2e2847f979b6949e590992e65bd6567f9fc159dab909640137107c4"
+        },
+        "I6584/26": {
+          "notam_id": "I6584/26",
+          "icao": "RJNG",
+          "raw_text": "I6584/26 NOTAMN\nQ)RJJJ/QWULW/IV/BO/AW/000/014/3522N13651E002\nA)RJNG B)2611302142 C)2701200808\nD)2142/0808\nE)UNMANNED ACFT(FIXED WING):\nAREA: BOUNDED BY FLW POINTS\n352225N1365016E - 352225N1365047E - 352216N1365047E - 352216N1365016E\n- 352225N1365016E\n(KAKAMIGAHARA-SHI IN GIFU)\nWT: 15KG\nNUMBER:2\nFLT TIME:HJ\nRMK: THIS NOTAM WILL BE INCORPORATED IN SUP\nF)SFC G)1382FT AMSL",
+          "body": "UNMANNED ACFT(FIXED WING): AREA: BOUNDED BY FLW POINTS 352225N1365016E - 352225N1365047E - 352216N1365047E - 352216N1365016E - 352225N1365016E (KAKAMIGAHARA-SHI IN GIFU) WT: 15KG NUMBER:2 FLT TIME:HJ RMK: THIS NOTAM WILL BE INCORPORATED IN SUP",
+          "valid_from": "2026-11-30T21:42:00Z",
+          "valid_to": "2027-01-20T08:08:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": "2142/0808",
+          "q_code": "QWULW",
+          "lower_limit": "SFC",
+          "upper_limit": "1382FT AMSL",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "4c050b2876de765156863ffb79d45bcfbaa208932e8b1ee546610b96312fb0ed"
+        },
+        "I6522/26": {
+          "notam_id": "I6522/26",
+          "icao": "RJNG",
+          "raw_text": "I6522/26 NOTAMN\nQ)RJJJ/QWULW/IV/BO/AW/000/008/3525N13659E004\nA)RJNG B)2611240000 C)2612250730\nD)0000/0730\nE)BEYOND VISUAL LINE OF SIGHT UNMANNED ACFT:\nAREA: BOUNDED BY FLW POINTS\n352312N1365626E - 352349N1365602E - 352545N1365728E - 352631N1370017E\n- 352632N1370208E - 352606N1370229E - 352314N1365746E -\n352312N1365626E\n(MINOKAMO-SHI, KAKAMIGAHARA-SHI, KANI-SHI, KAMO-GUN IN GIFU,\nINUYAMA-SHI IN AICHI)\nWT: 9KG\nCONTACT INFORMATION: 080-3004-4719\nF)SFC G)722FT AMSL",
+          "body": "BEYOND VISUAL LINE OF SIGHT UNMANNED ACFT: AREA: BOUNDED BY FLW POINTS 352312N1365626E - 352349N1365602E - 352545N1365728E - 352631N1370017E - 352632N1370208E - 352606N1370229E - 352314N1365746E - 352312N1365626E (MINOKAMO-SHI, KAKAMIGAHARA-SHI, KANI-SHI, KAMO-GUN IN GIFU, INUYAMA-SHI IN AICHI) WT: 9KG CONTACT INFORMATION: 080-3004-4719",
+          "valid_from": "2026-11-24T00:00:00Z",
+          "valid_to": "2026-12-25T07:30:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": "0000/0730",
+          "q_code": "QWULW",
+          "lower_limit": "SFC",
+          "upper_limit": "722FT AMSL",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "003a36d6a5dc3122da60cdab6318fe2632f3904c4d574fa0f89d681f8f27e2d4"
+        },
+        "I5557/26": {
+          "notam_id": "I5557/26",
+          "icao": "RJNG",
+          "raw_text": "I5557/26 NOTAMN\nQ)RJJJ/QOLAS/IV/M/A/000/006/3524N13652E005\nA)RJNG B)2610050142 C)2701022300\nE)OBST LGT U/S\nTYPE: BLDG\nPSN: 352128.5N1364833.3E ELEV: 518FT AMSL\n(ICHINOMIYA-SHI IN AICHI)\nOBST LGT IN PLACE OF OBST DAY MARKING FOR BLDG",
+          "body": "OBST LGT U/S TYPE: BLDG PSN: 352128.5N1364833.3E ELEV: 518FT AMSL (ICHINOMIYA-SHI IN AICHI) OBST LGT IN PLACE OF OBST DAY MARKING FOR BLDG",
+          "valid_from": "2026-10-05T01:42:00Z",
+          "valid_to": "2027-01-02T23:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QOLAS",
+          "lower_limit": "000",
+          "upper_limit": "006",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "6d5e75103aa946954b5039917fe2393c46b170818073d42e5d27e12187ed2383"
+        }
+      }
     }
   }
 }
