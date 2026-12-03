@@ -11,6 +11,12 @@ from .models import DiffItem, DiffResult
 
 # 複数語の定型表現（先に置換して自然な日本語にする）
 PHRASE_TRANSLATIONS: list[tuple[str, str]] = [
+    (r"\bAIR DISPLAY\b", "\u5c55\u793a\u98db\u884c(AIR DISPLAY)"),
+    (r"\bEXP HOLD\b", "\u5f85\u6a5f\u898b\u8fbc\u307f(EXP HOLD)"),
+    (r"\bWX COND\b", "\u6c17\u8c61\u6761\u4ef6"),
+    (r"\bAPCH\b", "\u9032\u5165(APCH)"),
+    (r"\bCTA\b", "\u7ba1\u5236\u533a(CTA)"),
+    (r"\bSKED\b", "\u5b9a\u671f"),
     (r"\bDUE TO\b", "〜のため（理由:"),
     (r"\bWORK IN PROGRESS\b", "作業実施中"),
     (r"\bOUT OF SERVICE\b", "運用停止中"),
@@ -268,6 +274,35 @@ def format_schedule_ja(schedule: str | None) -> str:
     return _TIME_RANGE_RE.sub(_replace_range, upper)
 
 
+def _format_acft_counts(value: str) -> str:
+    aircraft_map = {
+        "F2": "F-2",
+        "F15": "F-15",
+        "F4": "F-4",
+        "T4": "T-4",
+        "T7": "T-7",
+        "C1": "C-1",
+        "C2": "C-2",
+        "KC767": "KC-767",
+        "E2": "E-2",
+        "E767": "E-767",
+        "U125": "U-125",
+        "UH60": "UH-60",
+        "CH47": "CH-47",
+    }
+
+    def _replace_acft(match: re.Match[str]) -> str:
+        count = int(match.group(1))
+        raw_code = match.group(2).replace("-", "")
+        name = aircraft_map.get(raw_code, match.group(2))
+        return f"{name} × {count}機"
+
+    pattern = re.compile(
+        r"\b(?:USING\s+ACFT\s*:\s*|ACFT\s*:\s*)?(\d{1,2})([A-Z]{1,4}-?\d{1,3}[A-Z0-9-]*)\b"
+    )
+    return pattern.sub(_replace_acft, value)
+
+
 def translate_notam_body_ja(body: str) -> str:
     """NOTAM本文(E項)の英語略語・時刻表現を日本語へ整形する。"""
     if not body:
@@ -285,7 +320,9 @@ def translate_notam_body_ja(body: str) -> str:
         jst_end = _utc_hhmm_to_jst(eh, em)
         return f"{sh}:{sm}-{eh}:{em} UTC（{jst_start}〜{jst_end} JST）"
 
-    translated = _TIME_RANGE_RE.sub(_range_with_jst, upper)
+    normalized_upper = re.sub(r"\bCI\s+V\b", "CIV", upper)
+    translated = _TIME_RANGE_RE.sub(_range_with_jst, normalized_upper)
+    translated = _format_acft_counts(translated)
 
     # フレーズ置換
     has_due_to = bool(re.search(r"\bDUE TO\b", translated))
