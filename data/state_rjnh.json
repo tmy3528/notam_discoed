@@ -3,27 +3,27 @@
   "current_icao": "RJNH",
   "last_checked_icao": "RJNH",
   "last_config_icao": "RJNH",
-  "updated_at": "2026-12-03T03:30:38Z",
+  "updated_at": "2026-12-03T04:30:38Z",
   "airfields": {
     "RJNH": {
-      "last_checked_at": "2026-12-03T03:30:38Z",
+      "last_checked_at": "2026-12-03T04:30:38Z",
       "notams": {
-        "I6502/26": {
-          "notam_id": "I6502/26",
+        "I6763/26": {
+          "notam_id": "I6763/26",
           "icao": "RJNH",
-          "raw_text": "I6502/26 NOTAMN\nQ)RJJJ/QFALT/IV/NBO/A/000/999/3445N13742E005\nA)RJNH B)2611302335 C)2611302345\nE)AD RESTRICTED OPS DUE TO NOISE ABATEMENT\nPROHIBITION:TKOF,LDG,HOVERING,TGL,LOW APCH,ENG RUN UP\nAVBL:STA FULL STOP\nEXC MISSION,EMERG ACFT",
-          "body": "AD RESTRICTED OPS DUE TO NOISE ABATEMENT PROHIBITION:TKOF,LDG,HOVERING,TGL,LOW APCH,ENG RUN UP AVBL:STA FULL STOP EXC MISSION,EMERG ACFT",
-          "valid_from": "2026-11-30T23:35:00Z",
-          "valid_to": "2026-11-30T23:45:00Z",
+          "raw_text": "I6763/26 NOTAMN\nQ)RJJJ/QMHAS/IV/NBO/A/000/999/3445N13742E005\nA)RJNH B)2612042315 C)2612050800\nE)REF JFLIP\nRAG(BAK-12) 1965FT FM RWY 09 APCH END,56FT OVERRUN FM RWY 27 APCH\nEND U/S DUE TO MAINT\nEXC ACFT WITH PRIOR PERMISSION AT LEAST 30 MIN BFR",
+          "body": "REF JFLIP RAG(BAK-12) 1965FT FM RWY 09 APCH END,56FT OVERRUN FM RWY 27 APCH END U/S DUE TO MAINT EXC ACFT WITH PRIOR PERMISSION AT LEAST 30 MIN BFR",
+          "valid_from": "2026-12-04T23:15:00Z",
+          "valid_to": "2026-12-05T08:00:00Z",
           "valid_to_est": false,
           "is_permanent": false,
           "schedule": null,
-          "q_code": "QFALT",
+          "q_code": "QMHAS",
           "lower_limit": "000",
           "upper_limit": "999",
           "notam_type": "NOTAMN",
           "source": "notam_tokyo",
-          "content_hash": "441849b09981e827d2ba75207236c42495bef939ca135639048e2ff9c33f47f1"
+          "content_hash": "72b3f394ac2814956902aa773c05bfb4e48f86dcdaae6bf3cebd52f7d880621f"
         },
         "I6511/26": {
           "notam_id": "I6511/26",
@@ -41,6 +41,40 @@
           "notam_type": "NOTAMN",
           "source": "notam_tokyo",
           "content_hash": "d8903c1f6cd09da7bb30236921d09527eafcfb40b9308ce7c515f2814a445f95"
+        },
+        "I6737/26": {
+          "notam_id": "I6737/26",
+          "icao": "RJNH",
+          "raw_text": "I6737/26 NOTAMN\nQ)RJJJ/QSPXX/IV/BO/AE/000/999/3445N13742E040\nA)RJNH B)2612050400 C)2612050800\nE)RADAR SER NOT PROVIDED\nDUE TO AP-SURVEILLANCE RADAR/SSR MAINT\nWX COND: ABV VIS 5000M CEIL 6000FT",
+          "body": "RADAR SER NOT PROVIDED DUE TO AP-SURVEILLANCE RADAR/SSR MAINT WX COND: ABV VIS 5000M CEIL 6000FT",
+          "valid_from": "2026-12-05T04:00:00Z",
+          "valid_to": "2026-12-05T08:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QSPXX",
+          "lower_limit": "000",
+          "upper_limit": "999",
+          "notam_type": "NOTAMN",
+          "source": "notam_tokyo",
+          "content_hash": "cb4e61dbb2a51ca9adf9de6b45bd428b9e08c58d1b16555fef511548e3b743fa"
+        },
+        "I6738/26": {
+          "notam_id": "I6738/26",
+          "icao": "RJNH",
+          "raw_text": "I6738/26 NOTAMN\nQ)RJJJ/QCGAS/I/BO/A/000/999/3445N13742E005\nA)RJNH B)2612050400 C)2612050800\nE)GCA-AP-SURVEILLANCE RADAR NOT PROVIDED\nDUE TO MAINT\nWX COND: ABV VIS 5000M CEIL 6000FT",
+          "body": "GCA-AP-SURVEILLANCE RADAR NOT PROVIDED DUE TO MAINT WX COND: ABV VIS 5000M CEIL 6000FT",
+          "valid_from": "2026-12-05T04:00:00Z",
+          "valid_to": "2026-12-05T08:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QCGAS",
+          "lower_limit": "000",
+          "upper_limit": "999",
+          "notam_type": "NOTAMN",
+          "source": "notam_tokyo",
+          "content_hash": "7c0c7a495b1d7999da4cc5c445d3de746dab24b1b078c6097a9fd365ed840163"
         },
         "I6512/26": {
           "notam_id": "I6512/26",
