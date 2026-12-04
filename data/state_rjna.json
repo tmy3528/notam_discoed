@@ -3,28 +3,11 @@
   "current_icao": "RJNA",
   "last_checked_icao": "RJNA",
   "last_config_icao": "RJNA",
-  "updated_at": "2026-12-04T16:30:39Z",
+  "updated_at": "2026-12-04T17:30:50Z",
   "airfields": {
     "RJNA": {
-      "last_checked_at": "2026-12-04T16:30:39Z",
+      "last_checked_at": "2026-12-04T17:30:50Z",
       "notams": {
-        "M1705/26": {
-          "notam_id": "M1705/26",
-          "icao": "RJNA",
-          "raw_text": "M1705/26 NOTAMN\nQ)RJJJ/QMHAS/IV/NBO/A/000/999/3515N13655E005\nA)RJNA B)2612041300 C)2612041715\nE)REF JFLIP\nKOMAKI AIRBASE\nJET RWY BARRIER (BAK-12/15) 246FT OVERRUN FM RWY 34 DEP END U/S\nDUE TO MAINT",
-          "body": "REF JFLIP KOMAKI AIRBASE JET RWY BARRIER (BAK-12/15) 246FT OVERRUN FM RWY 34 DEP END U/S DUE TO MAINT",
-          "valid_from": "2026-12-04T13:00:00Z",
-          "valid_to": "2026-12-04T17:15:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QMHAS",
-          "lower_limit": "000",
-          "upper_limit": "999",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "ad68f31c484a310b6ca5307bae83db91314e4cecc080feba7ccbe4e47ee0e970"
-        },
         "M1681/26": {
           "notam_id": "M1681/26",
           "icao": "RJNA",
