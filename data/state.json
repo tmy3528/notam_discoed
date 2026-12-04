@@ -3,28 +3,11 @@
   "current_icao": "RJAH",
   "last_checked_icao": "RJAH",
   "last_config_icao": "RJAH",
-  "updated_at": "2026-12-04T05:30:37Z",
+  "updated_at": "2026-12-04T06:30:36Z",
   "airfields": {
     "RJAH": {
-      "last_checked_at": "2026-12-04T05:30:37Z",
+      "last_checked_at": "2026-12-04T06:30:36Z",
       "notams": {
-        "L5268/26": {
-          "notam_id": "L5268/26",
-          "icao": "RJAH",
-          "raw_text": "L5268/26 NOTAMN\nQ)RJJJ/QWALW/IV/M/AW/000/060/3611N14025E008\nA)RJAH B)2612040500 C)2612040530\nE)AIR DISPLAY:\nAREA : RADIUS 8NM CENTER 361054N1402453E(RJAH ARP)\n(EXC TOKYO APCH CTA)\n(OMITAMA-SHI IN IBARAKI)\nUSING ACFT : 2F15\nWX COND : VMC ONLY\nRMK : OTHER ACFT EXP HOLD(EXC:EMERG,ALERT,SAR,POLICE,CIV SKED\nAFCT,DOCTOR HEL)\nCOOR : 7TH WING DEFENSE DIVISION\n(TEL 0299-52-1331 EXTENSION 2232)\nF)SFC G)6000FT AMSL",
-          "body": "AIR DISPLAY: AREA : RADIUS 8NM CENTER 361054N1402453E(RJAH ARP) (EXC TOKYO APCH CTA) (OMITAMA-SHI IN IBARAKI) USING ACFT : 2F15 WX COND : VMC ONLY RMK : OTHER ACFT EXP HOLD(EXC:EMERG,ALERT,SAR,POLICE,CIV SKED AFCT,DOCTOR HEL) COOR : 7TH WING DEFENSE DIVISION (TEL 0299-52-1331 EXTENSION 2232)",
-          "valid_from": "2026-12-04T05:00:00Z",
-          "valid_to": "2026-12-04T05:30:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QWALW",
-          "lower_limit": "SFC",
-          "upper_limit": "6000FT AMSL",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "51e081e85c95be91ff85120520c2d61688c16c3bc4b8ed2dcbeb7a9496f859ea"
-        },
         "L5129/26": {
           "notam_id": "L5129/26",
           "icao": "RJAH",
