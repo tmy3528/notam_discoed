@@ -3,10 +3,10 @@
   "current_icao": "RJNH",
   "last_checked_icao": "RJNH",
   "last_config_icao": "RJNH",
-  "updated_at": "2026-12-05T05:30:36Z",
+  "updated_at": "2026-12-05T06:30:42Z",
   "airfields": {
     "RJNH": {
-      "last_checked_at": "2026-12-05T05:30:36Z",
+      "last_checked_at": "2026-12-05T06:30:42Z",
       "notams": {
         "I6763/26": {
           "notam_id": "I6763/26",
@@ -25,40 +25,6 @@
           "source": "skyinfo",
           "content_hash": "72b3f394ac2814956902aa773c05bfb4e48f86dcdaae6bf3cebd52f7d880621f"
         },
-        "I6738/26": {
-          "notam_id": "I6738/26",
-          "icao": "RJNH",
-          "raw_text": "I6738/26 NOTAMN\nQ)RJJJ/QCGAS/I/BO/A/000/999/3445N13742E005\nA)RJNH B)2612050400 C)2612050800\nE)GCA-AP-SURVEILLANCE RADAR NOT PROVIDED\nDUE TO MAINT\nWX COND: ABV VIS 5000M CEIL 6000FT",
-          "body": "GCA-AP-SURVEILLANCE RADAR NOT PROVIDED DUE TO MAINT WX COND: ABV VIS 5000M CEIL 6000FT",
-          "valid_from": "2026-12-05T04:00:00Z",
-          "valid_to": "2026-12-05T08:00:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QCGAS",
-          "lower_limit": "000",
-          "upper_limit": "999",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "7c0c7a495b1d7999da4cc5c445d3de746dab24b1b078c6097a9fd365ed840163"
-        },
-        "I6737/26": {
-          "notam_id": "I6737/26",
-          "icao": "RJNH",
-          "raw_text": "I6737/26 NOTAMN\nQ)RJJJ/QSPXX/IV/BO/AE/000/999/3445N13742E040\nA)RJNH B)2612050400 C)2612050800\nE)RADAR SER NOT PROVIDED\nDUE TO AP-SURVEILLANCE RADAR/SSR MAINT\nWX COND: ABV VIS 5000M CEIL 6000FT",
-          "body": "RADAR SER NOT PROVIDED DUE TO AP-SURVEILLANCE RADAR/SSR MAINT WX COND: ABV VIS 5000M CEIL 6000FT",
-          "valid_from": "2026-12-05T04:00:00Z",
-          "valid_to": "2026-12-05T08:00:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QSPXX",
-          "lower_limit": "000",
-          "upper_limit": "999",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "cb4e61dbb2a51ca9adf9de6b45bd428b9e08c58d1b16555fef511548e3b743fa"
-        },
         "I6512/26": {
           "notam_id": "I6512/26",
           "icao": "RJNH",
@@ -75,23 +41,6 @@
           "notam_type": "NOTAMN",
           "source": "skyinfo",
           "content_hash": "dd9474ce0be052e248236ae214593a8bd1dde691472c10838dbfba264cd0f60e"
-        },
-        "I6511/26": {
-          "notam_id": "I6511/26",
-          "icao": "RJNH",
-          "raw_text": "I6511/26 NOTAMN\nQ)RJJJ/QFMAU/IV/BO/A/000/999/3445N13742E005\nA)RJNH B)2612050100 C)2612050545\nE)LOW LVL WIND SHEAR ADVS NOT PROVIDED DUE TO MAINT",
-          "body": "LOW LVL WIND SHEAR ADVS NOT PROVIDED DUE TO MAINT",
-          "valid_from": "2026-12-05T01:00:00Z",
-          "valid_to": "2026-12-05T05:45:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QFMAU",
-          "lower_limit": "000",
-          "upper_limit": "999",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "d8903c1f6cd09da7bb30236921d09527eafcfb40b9308ce7c515f2814a445f95"
         },
         "I5467/26": {
           "notam_id": "I5467/26",
