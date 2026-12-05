@@ -3,28 +3,11 @@
   "current_icao": "RJAH",
   "last_checked_icao": "RJAH",
   "last_config_icao": "RJAH",
-  "updated_at": "2026-12-05T02:30:36Z",
+  "updated_at": "2026-12-05T02:35:00Z",
   "airfields": {
     "RJAH": {
-      "last_checked_at": "2026-12-05T02:30:36Z",
+      "last_checked_at": "2026-12-05T02:35:00Z",
       "notams": {
-        "L5306/26": {
-          "notam_id": "L5306/26",
-          "icao": "RJAH",
-          "raw_text": "L5306/26 NOTAMN\nQ)RJJJ/QWELW/IV/BO/AW/000/010/3611N14025E001\nA)RJAH B)2612050200 C)2612050240\nE)CARGO DROP:\nPLACE : HYAKURI AD\n(OMITAMA-SHI IN IBARAKI)\nACFT : 1H25B 1H60\nWX COND : VMC ONLY\nF)SFC G)1000FT AMSL",
-          "body": "CARGO DROP: PLACE : HYAKURI AD (OMITAMA-SHI IN IBARAKI) ACFT : 1H25B 1H60 WX COND : VMC ONLY",
-          "valid_from": "2026-12-05T02:00:00Z",
-          "valid_to": "2026-12-05T02:40:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QWELW",
-          "lower_limit": "SFC",
-          "upper_limit": "1000FT AMSL",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "c0753f7900b2c58c44463e6be315b6e6b86c6ce3bb105e73ead2621562be7798"
-        },
         "L5303/26": {
           "notam_id": "L5303/26",
           "icao": "RJAH",
