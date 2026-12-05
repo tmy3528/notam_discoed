@@ -3,28 +3,11 @@
   "current_icao": "RJNH",
   "last_checked_icao": "RJNH",
   "last_config_icao": "RJNH",
-  "updated_at": "2026-12-05T07:30:43Z",
+  "updated_at": "2026-12-05T08:30:36Z",
   "airfields": {
     "RJNH": {
-      "last_checked_at": "2026-12-05T07:30:43Z",
+      "last_checked_at": "2026-12-05T08:30:36Z",
       "notams": {
-        "I6763/26": {
-          "notam_id": "I6763/26",
-          "icao": "RJNH",
-          "raw_text": "I6763/26 NOTAMN\nQ)RJJJ/QMHAS/IV/NBO/A/000/999/3445N13742E005\nA)RJNH B)2612042315 C)2612050800\nE)REF JFLIP\nRAG(BAK-12) 1965FT FM RWY 09 APCH END,56FT OVERRUN FM RWY 27 APCH\nEND U/S DUE TO MAINT\nEXC ACFT WITH PRIOR PERMISSION AT LEAST 30 MIN BFR",
-          "body": "REF JFLIP RAG(BAK-12) 1965FT FM RWY 09 APCH END,56FT OVERRUN FM RWY 27 APCH END U/S DUE TO MAINT EXC ACFT WITH PRIOR PERMISSION AT LEAST 30 MIN BFR",
-          "valid_from": "2026-12-04T23:15:00Z",
-          "valid_to": "2026-12-05T08:00:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QMHAS",
-          "lower_limit": "000",
-          "upper_limit": "999",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "72b3f394ac2814956902aa773c05bfb4e48f86dcdaae6bf3cebd52f7d880621f"
-        },
         "I6512/26": {
           "notam_id": "I6512/26",
           "icao": "RJNH",
