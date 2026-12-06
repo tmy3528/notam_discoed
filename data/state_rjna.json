@@ -3,10 +3,10 @@
   "current_icao": "RJNA",
   "last_checked_icao": "RJNA",
   "last_config_icao": "RJNA",
-  "updated_at": "2026-12-06T04:30:36Z",
+  "updated_at": "2026-12-06T05:30:38Z",
   "airfields": {
     "RJNA": {
-      "last_checked_at": "2026-12-06T04:30:36Z",
+      "last_checked_at": "2026-12-06T05:30:38Z",
       "notams": {
         "M1681/26": {
           "notam_id": "M1681/26",
@@ -109,23 +109,6 @@
           "notam_type": "NOTAMN",
           "source": "skyinfo",
           "content_hash": "f44eb0708bfce8eec18ce30446c26a8c2a4898898f16682f657c5e64c5336d7d"
-        },
-        "M1563/26": {
-          "notam_id": "M1563/26",
-          "icao": "RJNA",
-          "raw_text": "M1563/26 NOTAMN\nQ)RJJJ/QWDLW/IV/M/AW/000/034/3515N13655E005\nA)RJNA B)2612060030 C)2612060500\nE)BOMB DISPOSAL:\nALERT AREA: RADIUS 300M CENTER 351020N1365524E\n(NAGOYA-SHI IN AICHI)\nDISPOSAL PSN: 351020N1365524E\nF)SFC G)3321FT AMSL",
-          "body": "BOMB DISPOSAL: ALERT AREA: RADIUS 300M CENTER 351020N1365524E (NAGOYA-SHI IN AICHI) DISPOSAL PSN: 351020N1365524E",
-          "valid_from": "2026-12-06T00:30:00Z",
-          "valid_to": "2026-12-06T05:00:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QWDLW",
-          "lower_limit": "SFC",
-          "upper_limit": "3321FT AMSL",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "52bf027799ad1196fa6986e8eb901b90a6da944c3ff5b66b52c02728128390ba"
         },
         "M1522/26": {
           "notam_id": "M1522/26",
