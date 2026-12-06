@@ -3,28 +3,11 @@
   "current_icao": "RJNG",
   "last_checked_icao": "RJNG",
   "last_config_icao": "RJNG",
-  "updated_at": "2026-12-06T08:30:39Z",
+  "updated_at": "2026-12-06T09:30:36Z",
   "airfields": {
     "RJNG": {
-      "last_checked_at": "2026-12-06T08:30:39Z",
+      "last_checked_at": "2026-12-06T09:30:36Z",
       "notams": {
-        "I6825/26": {
-          "notam_id": "I6825/26",
-          "icao": "RJNG",
-          "raw_text": "I6825/26 NOTAMN\nQ)RJJJ/QMHAS/IV/NBO/A/000/999/3524N13652E005\nA)RJNG B)2612052315 C)2612060900\nE)REF JFLIP\nRAG(BAK-12) RWY 28 DEP END U/S DUE TO MAINT",
-          "body": "REF JFLIP RAG(BAK-12) RWY 28 DEP END U/S DUE TO MAINT",
-          "valid_from": "2026-12-05T23:15:00Z",
-          "valid_to": "2026-12-06T09:00:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QMHAS",
-          "lower_limit": "000",
-          "upper_limit": "999",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "930a90c3fa098b4d8411557f071aab61b59ede60a8e5c7b0f97af3c503d4bf08"
-        },
         "I6813/26": {
           "notam_id": "I6813/26",
           "icao": "RJNG",
