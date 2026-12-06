@@ -3,28 +3,11 @@
   "current_icao": "RJAH",
   "last_checked_icao": "RJAH",
   "last_config_icao": "RJAH",
-  "updated_at": "2026-12-06T00:30:34Z",
+  "updated_at": "2026-12-06T01:30:34Z",
   "airfields": {
     "RJAH": {
-      "last_checked_at": "2026-12-06T00:30:34Z",
+      "last_checked_at": "2026-12-06T01:30:34Z",
       "notams": {
-        "L5332/26": {
-          "notam_id": "L5332/26",
-          "icao": "RJAH",
-          "raw_text": "L5332/26 NOTAMN\nQ)RJJJ/QWELW/IV/BO/AW/000/010/3611N14025E001\nA)RJAH B)2612060045 C)2612060125\nE)CARGO DROP:\nPLACE : HYAKURI AD\n(OMITAMA-SHI IN IBARAKI)\nACFT : 1H25B 1H60\nWX COND : VMC ONLY\nF)SFC G)1000FT AMSL",
-          "body": "CARGO DROP: PLACE : HYAKURI AD (OMITAMA-SHI IN IBARAKI) ACFT : 1H25B 1H60 WX COND : VMC ONLY",
-          "valid_from": "2026-12-06T00:45:00Z",
-          "valid_to": "2026-12-06T01:25:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QWELW",
-          "lower_limit": "SFC",
-          "upper_limit": "1000FT AMSL",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "7fe608a25498e0af0d97c6547c5ff2b307e51852d27c2ef129f7fc8153722a08"
-        },
         "L5330/26": {
           "notam_id": "L5330/26",
           "icao": "RJAH",
@@ -75,23 +58,6 @@
           "notam_type": "NOTAMN",
           "source": "skyinfo",
           "content_hash": "cbbed0936c7f3bbf7259a3250d56ef6901648994b1abb53df04ea219c0a29766"
-        },
-        "L5327/26": {
-          "notam_id": "L5327/26",
-          "icao": "RJAH",
-          "raw_text": "L5327/26 NOTAMN\nQ)RJJJ/QWALW/IV/M/AW/000/060/3611N14025E008\nA)RJAH B)2612060005 C)2612060040\nE)AIR DISPLAY:\nAREA : RADIUS 8NM CENTER 361054N1402453E(RJAH ARP)\n(EXC TOKYO APCH CTA)\n(OMITAMA-SHI IN IBARAKI)\nUSING ACFT : 2F15\nWX COND : VMC ONLY\nRMK : OTHER ACFT EXP HOLD(EXC:EMERG,ALERT,SAR,POLICE,CIV SKED\nAFCT,DOCTOR HEL)\nCOOR : 7TH WING DEFENSE DIVISION\n(TEL 0299-52-1331 EXTENSION 2232)\nF)SFC G)6000FT AMSL",
-          "body": "AIR DISPLAY: AREA : RADIUS 8NM CENTER 361054N1402453E(RJAH ARP) (EXC TOKYO APCH CTA) (OMITAMA-SHI IN IBARAKI) USING ACFT : 2F15 WX COND : VMC ONLY RMK : OTHER ACFT EXP HOLD(EXC:EMERG,ALERT,SAR,POLICE,CIV SKED AFCT,DOCTOR HEL) COOR : 7TH WING DEFENSE DIVISION (TEL 0299-52-1331 EXTENSION 2232)",
-          "valid_from": "2026-12-06T00:05:00Z",
-          "valid_to": "2026-12-06T00:40:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QWALW",
-          "lower_limit": "SFC",
-          "upper_limit": "6000FT AMSL",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "4bc8ca05ed9e14dbeb66101ae3393a09c1628970fc5bd4c8783ae0e772531bf0"
         },
         "L5297/26": {
           "notam_id": "L5297/26",
