@@ -3,28 +3,11 @@
   "current_icao": "RJAH",
   "last_checked_icao": "RJAH",
   "last_config_icao": "RJAH",
-  "updated_at": "2026-12-06T05:30:35Z",
+  "updated_at": "2026-12-06T06:30:33Z",
   "airfields": {
     "RJAH": {
-      "last_checked_at": "2026-12-06T05:30:35Z",
+      "last_checked_at": "2026-12-06T06:30:33Z",
       "notams": {
-        "L5297/26": {
-          "notam_id": "L5297/26",
-          "icao": "RJAH",
-          "raw_text": "L5297/26 NOTAMN\nQ)RJJJ/QMXLC/IV/M/A/000/999/3611N14025E005\nA)RJAH B)2612040732 C)2612060700EST\nE)REF JFLIP\nTWY MAIN(BTN E2 AND E3) CLSD DUE TO AIRSHOW\nEXC AIRSHOW ACFT",
-          "body": "REF JFLIP TWY MAIN(BTN E2 AND E3) CLSD DUE TO AIRSHOW EXC AIRSHOW ACFT",
-          "valid_from": "2026-12-04T07:32:00Z",
-          "valid_to": "2026-12-06T07:00:00Z",
-          "valid_to_est": true,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QMXLC",
-          "lower_limit": "000",
-          "upper_limit": "999",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "ac2c0c2472444977322dafdb0d86802a25683c2bdad4193a377ba3f7ec79bd73"
-        },
         "L5129/26": {
           "notam_id": "L5129/26",
           "icao": "RJAH",
