@@ -3,11 +3,28 @@
   "current_icao": "RJNS",
   "last_checked_icao": "RJNS",
   "last_config_icao": "RJNS",
-  "updated_at": "2026-12-07T04:30:39Z",
+  "updated_at": "2026-12-07T05:30:38Z",
   "airfields": {
     "RJNS": {
-      "last_checked_at": "2026-12-07T04:30:39Z",
+      "last_checked_at": "2026-12-07T05:30:38Z",
       "notams": {
+        "L5349/26": {
+          "notam_id": "L5349/26",
+          "icao": "RJNS",
+          "raw_text": "L5349/26 NOTAMN\nQ)RJJJ/QWULW/IV/BO/AW/000/007/3448N13811E002\nA)RJNS B)2612182000 C)2703012200\nD)2000/2200\nE)UNMANNED ACFT:\n(1)AREA: BOUNDED BY FLW POINTS\n344812N1381024E - 344755N1381015E - 344801N1380957E - 344811N1381001E\n- 344815N1381008E - 344815N1381013E - 344812N1381024E\n(2)AREA: BOUNDED BY FLW POINTS\n344734N1381218E - 344730N1381230E - 344719N1381219E - 344723N1381211E\n- 344735N1381217E - 344734N1381218E\n(MAKINOHARA-SHI,SHIMADA-SHI IN SHIZUOKA)\nWT: 1.1KG\nF)SFC G)624FT AMSL",
+          "body": "UNMANNED ACFT: (1)AREA: BOUNDED BY FLW POINTS 344812N1381024E - 344755N1381015E - 344801N1380957E - 344811N1381001E - 344815N1381008E - 344815N1381013E - 344812N1381024E (2)AREA: BOUNDED BY FLW POINTS 344734N1381218E - 344730N1381230E - 344719N1381219E - 344723N1381211E - 344735N1381217E - 344734N1381218E (MAKINOHARA-SHI,SHIMADA-SHI IN SHIZUOKA) WT: 1.1KG",
+          "valid_from": "2026-12-18T20:00:00Z",
+          "valid_to": "2027-03-01T22:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": "2000/2200",
+          "q_code": "QWULW",
+          "lower_limit": "SFC",
+          "upper_limit": "624FT AMSL",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "fa1debb1438621e057653b1cfb7ebeda40da0daaa9bbe85957d7c197b25fb62b"
+        },
         "L5180/26": {
           "notam_id": "L5180/26",
           "icao": "RJNS",
