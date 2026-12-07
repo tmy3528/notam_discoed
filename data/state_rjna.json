@@ -3,10 +3,10 @@
   "current_icao": "RJNA",
   "last_checked_icao": "RJNA",
   "last_config_icao": "RJNA",
-  "updated_at": "2026-12-07T01:30:39Z",
+  "updated_at": "2026-12-07T02:30:36Z",
   "airfields": {
     "RJNA": {
-      "last_checked_at": "2026-12-07T01:30:39Z",
+      "last_checked_at": "2026-12-07T02:30:36Z",
       "notams": {
         "M1681/26": {
           "notam_id": "M1681/26",
@@ -75,23 +75,6 @@
           "notam_type": "NOTAMN",
           "source": "skyinfo",
           "content_hash": "7a4271218ce662c95ae13cdd824aa654906a8f0634e03d5b08211e6955e411bb"
-        },
-        "M1612/26": {
-          "notam_id": "M1612/26",
-          "icao": "RJNA",
-          "raw_text": "M1612/26 NOTAMN\nQ)RJJJ/QFWAS/V/M/A/000/999/3515N13655E005\nA)RJNA B)2612070030 C)2612070130\nE)WDI RWY 34 THR SIDE U/S DUE TO MAINT\nRMK: VMC ONLY",
-          "body": "WDI RWY 34 THR SIDE U/S DUE TO MAINT RMK: VMC ONLY",
-          "valid_from": "2026-12-07T00:30:00Z",
-          "valid_to": "2026-12-07T01:30:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QFWAS",
-          "lower_limit": "000",
-          "upper_limit": "999",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "17f12febb13805498b8683fb1d4042b1f393aeacfbb73beb58ec346b053b2fea"
         },
         "M1566/26": {
           "notam_id": "M1566/26",
