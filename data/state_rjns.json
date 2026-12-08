@@ -3,10 +3,10 @@
   "current_icao": "RJNS",
   "last_checked_icao": "RJNS",
   "last_config_icao": "RJNS",
-  "updated_at": "2026-12-08T21:30:40Z",
+  "updated_at": "2026-12-08T22:30:41Z",
   "airfields": {
     "RJNS": {
-      "last_checked_at": "2026-12-08T21:30:40Z",
+      "last_checked_at": "2026-12-08T22:30:41Z",
       "notams": {
         "L5349/26": {
           "notam_id": "L5349/26",
@@ -143,23 +143,6 @@
           "notam_type": "NOTAMN",
           "source": "skyinfo",
           "content_hash": "c74699c9d48a3ebfc88f4899a5454108a19773a641774c48eae8c2ebc614d836"
-        },
-        "L4002/26": {
-          "notam_id": "L4002/26",
-          "icao": "RJNS",
-          "raw_text": "L4002/26 NOTAMN\nQ)RJJJ/QWULW/IV/BO/AW/000/007/3448N13811E002\nA)RJNS B)2609182000 C)2612082200\nD)2000/2200\nE)UNMANNED ACFT:\n(1)AREA: BOUNDED BY FLW POINTS\n344812N1381024E - 344755N1381015E - 344801N1380957E - 344811N1381001E\n- 344815N1381008E - 344815N1381013E - 344812N1381024E\n(2)AREA: BOUNDED BY FLW POINTS\n344734N1381218E - 344730N1381230E - 344719N1381219E - 344723N1381211E\n- 344735N1381217E - 344734N1381218E\n(MAKINOHARA-SHI,SHIMADA-SHI IN SHIZUOKA)\nWT: 1.1KG\nF)SFC G)624FT AMSL",
-          "body": "UNMANNED ACFT: (1)AREA: BOUNDED BY FLW POINTS 344812N1381024E - 344755N1381015E - 344801N1380957E - 344811N1381001E - 344815N1381008E - 344815N1381013E - 344812N1381024E (2)AREA: BOUNDED BY FLW POINTS 344734N1381218E - 344730N1381230E - 344719N1381219E - 344723N1381211E - 344735N1381217E - 344734N1381218E (MAKINOHARA-SHI,SHIMADA-SHI IN SHIZUOKA) WT: 1.1KG",
-          "valid_from": "2026-09-18T20:00:00Z",
-          "valid_to": "2026-12-08T22:00:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": "2000/2200",
-          "q_code": "QWULW",
-          "lower_limit": "SFC",
-          "upper_limit": "624FT AMSL",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "c56f1edf47b3418fa1c1ff07b49de6a7f70b2fc693c97ea5acffc5feadda2607"
         }
       }
     }
