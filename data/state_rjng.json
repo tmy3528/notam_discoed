@@ -3,11 +3,28 @@
   "current_icao": "RJNG",
   "last_checked_icao": "RJNG",
   "last_config_icao": "RJNG",
-  "updated_at": "2026-12-09T06:30:39Z",
+  "updated_at": "2026-12-09T07:30:39Z",
   "airfields": {
     "RJNG": {
-      "last_checked_at": "2026-12-09T06:30:39Z",
+      "last_checked_at": "2026-12-09T07:30:39Z",
       "notams": {
+        "I6926/26": {
+          "notam_id": "I6926/26",
+          "icao": "RJNG",
+          "raw_text": "I6926/26 NOTAMN\nQ)RJJJ/QWULW/IV/BO/AW/000/005/3522N13653E001\nA)RJNG B)2612120800 C)2612121230\nE)UNMANNED ACFT:\nAREA: BOUNDED BY FLW POINTS\n352217N1365236E - 352217N1365232E - 352219N1365232E - 352220N1365235E\n- 352217N1365236E\n(KONAN-SHI IN AICHI)\nWT: 0.6KG\nNUMBER: 300\nF)SFC G)493FT AMSL",
+          "body": "UNMANNED ACFT: AREA: BOUNDED BY FLW POINTS 352217N1365236E - 352217N1365232E - 352219N1365232E - 352220N1365235E - 352217N1365236E (KONAN-SHI IN AICHI) WT: 0.6KG NUMBER: 300",
+          "valid_from": "2026-12-12T08:00:00Z",
+          "valid_to": "2026-12-12T12:30:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QWULW",
+          "lower_limit": "SFC",
+          "upper_limit": "493FT AMSL",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "b44ccfeac24f26b8792c1b7b3e5315adface5acda34e0db93250c96d1e8ab274"
+        },
         "I6584/26": {
           "notam_id": "I6584/26",
           "icao": "RJNG",
