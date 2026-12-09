@@ -3,28 +3,11 @@
   "current_icao": "RJNG",
   "last_checked_icao": "RJNG",
   "last_config_icao": "RJNG",
-  "updated_at": "2026-12-08T23:30:39Z",
+  "updated_at": "2026-12-09T00:30:46Z",
   "airfields": {
     "RJNG": {
-      "last_checked_at": "2026-12-08T23:30:39Z",
+      "last_checked_at": "2026-12-09T00:30:46Z",
       "notams": {
-        "I6727/26": {
-          "notam_id": "I6727/26",
-          "icao": "RJNG",
-          "raw_text": "I6727/26 NOTAMN\nQ)RJJJ/QFALT/IV/NBO/A/000/999/3524N13652E005\nA)RJNG B)2612082330 C)2612082335\nE)AD RESTRICTED OPS DUE TO NOISE ABATEMENT\nPROHIBITED: TKOF,LDG,TGL,LOW APCH\nEXC EMERG,HOSP,SAR ACFT",
-          "body": "AD RESTRICTED OPS DUE TO NOISE ABATEMENT PROHIBITED: TKOF,LDG,TGL,LOW APCH EXC EMERG,HOSP,SAR ACFT",
-          "valid_from": "2026-12-08T23:30:00Z",
-          "valid_to": "2026-12-08T23:35:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QFALT",
-          "lower_limit": "000",
-          "upper_limit": "999",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "9a28d92fa2e2847f979b6949e590992e65bd6567f9fc159dab909640137107c4"
-        },
         "I6584/26": {
           "notam_id": "I6584/26",
           "icao": "RJNG",
