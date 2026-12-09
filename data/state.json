@@ -3,10 +3,10 @@
   "current_icao": "RJAH",
   "last_checked_icao": "RJAH",
   "last_config_icao": "RJAH",
-  "updated_at": "2026-12-09T17:30:39Z",
+  "updated_at": "2026-12-09T18:30:43Z",
   "airfields": {
     "RJAH": {
-      "last_checked_at": "2026-12-09T17:30:39Z",
+      "last_checked_at": "2026-12-09T18:30:43Z",
       "notams": {
         "L5129/26": {
           "notam_id": "L5129/26",
