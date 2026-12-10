@@ -3,11 +3,45 @@
   "current_icao": "RJNH",
   "last_checked_icao": "RJNH",
   "last_config_icao": "RJNH",
-  "updated_at": "2026-12-10T04:30:38Z",
+  "updated_at": "2026-12-10T05:30:36Z",
   "airfields": {
     "RJNH": {
-      "last_checked_at": "2026-12-10T04:30:38Z",
+      "last_checked_at": "2026-12-10T05:30:36Z",
       "notams": {
+        "I6949/26": {
+          "notam_id": "I6949/26",
+          "icao": "RJNH",
+          "raw_text": "I6949/26 NOTAMN\nQ)RJJJ/QCPAS/I/BO/A/000/999/3445N13742E005\nA)RJNH B)2612182300 C)2612190300\nE)PAR FOR RWY 27 U/S DUE TO MAINT\nRMK: VMC ONLY",
+          "body": "PAR FOR RWY 27 U/S DUE TO MAINT RMK: VMC ONLY",
+          "valid_from": "2026-12-18T23:00:00Z",
+          "valid_to": "2026-12-19T03:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QCPAS",
+          "lower_limit": "000",
+          "upper_limit": "999",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "a33052bf22bd938f179f2319b70d01ec97cb4c2284f3be328d920839169a7103"
+        },
+        "I6948/26": {
+          "notam_id": "I6948/26",
+          "icao": "RJNH",
+          "raw_text": "I6948/26 NOTAMN\nQ)RJJJ/QCPAS/I/BO/A/000/999/3445N13742E005\nA)RJNH B)2612182300 C)2612190300\nE)PAR FOR RWY 09 U/S DUE TO MAINT\nRMK: VMC ONLY",
+          "body": "PAR FOR RWY 09 U/S DUE TO MAINT RMK: VMC ONLY",
+          "valid_from": "2026-12-18T23:00:00Z",
+          "valid_to": "2026-12-19T03:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QCPAS",
+          "lower_limit": "000",
+          "upper_limit": "999",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "17f85b22c633a31cdcb55531f74ab6744a5c66d732b5d421bc622568f97ea635"
+        },
         "I6941/26": {
           "notam_id": "I6941/26",
           "icao": "RJNH",
