@@ -3,11 +3,28 @@
   "current_icao": "RJNS",
   "last_checked_icao": "RJNS",
   "last_config_icao": "RJNS",
-  "updated_at": "2026-12-10T18:30:44Z",
+  "updated_at": "2026-12-10T19:30:41Z",
   "airfields": {
     "RJNS": {
-      "last_checked_at": "2026-12-10T18:30:44Z",
+      "last_checked_at": "2026-12-10T19:30:41Z",
       "notams": {
+        "L5409/26": {
+          "notam_id": "L5409/26",
+          "icao": "RJNS",
+          "raw_text": "L5409/26 NOTAMN\nQ)RJJJ/QWPLW/IV/M/AW/000/010/3441N13813E005\nA)RJNS B)2701032144 C)2702030750\nD)2144/0750\nE)MOTOR-PARA-GLD FLT:\n1.TKOF/LDG SITE: 344408N1381415E\n(APRX QTE/147DEG 4.3NM FM RJNS ARP)\n(MAKINOHARA-SHI IN SHIZUOKA)\n2.FLT AREA : ALONG THE COAST LINE\nFM 344502N1381555E TO 343625N1381048E\n(MAKINOHARA-SHI,OMAEZAKI-SHI,HAIBARA-GUN\nIN SHIZUOKA)\n3.NUMBER : 7\n4.FLT TIME : HJ\n5.WX COND : VMC ONLY\nF)SFC G)1000FT AMSL",
+          "body": "MOTOR-PARA-GLD FLT: 1.TKOF/LDG SITE: 344408N1381415E (APRX QTE/147DEG 4.3NM FM RJNS ARP) (MAKINOHARA-SHI IN SHIZUOKA) 2.FLT AREA : ALONG THE COAST LINE FM 344502N1381555E TO 343625N1381048E (MAKINOHARA-SHI,OMAEZAKI-SHI,HAIBARA-GUN IN SHIZUOKA) 3.NUMBER : 7 4.FLT TIME : HJ 5.WX COND : VMC ONLY",
+          "valid_from": "2027-01-03T21:44:00Z",
+          "valid_to": "2027-02-03T07:50:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": "2144/0750",
+          "q_code": "QWPLW",
+          "lower_limit": "SFC",
+          "upper_limit": "1000FT AMSL",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "b991a2a71ea246780a19c04bf5253a91e816589adc7c47d51915599afcec74a5"
+        },
         "L5349/26": {
           "notam_id": "L5349/26",
           "icao": "RJNS",
