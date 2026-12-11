@@ -3,11 +3,28 @@
   "current_icao": "RJNG",
   "last_checked_icao": "RJNG",
   "last_config_icao": "RJNG",
-  "updated_at": "2026-12-11T04:30:40Z",
+  "updated_at": "2026-12-11T05:30:35Z",
   "airfields": {
     "RJNG": {
-      "last_checked_at": "2026-12-11T04:30:40Z",
+      "last_checked_at": "2026-12-11T05:30:35Z",
       "notams": {
+        "I6989/26": {
+          "notam_id": "I6989/26",
+          "icao": "RJNG",
+          "raw_text": "I6989/26 NOTAMN\nQ)RJJJ/QMRLC/IV/NBO/A/000/999/3524N13652E005\nA)RJNG B)2612132200 C)2612132250\nE)RWY 10/28 CLSD DUE TO RWY SWEEPING\nEXC HEL,EMERG,HOSP,SAR ACFT,ACFT WITH PRIOR PERMISSION",
+          "body": "RWY 10/28 CLSD DUE TO RWY SWEEPING EXC HEL,EMERG,HOSP,SAR ACFT,ACFT WITH PRIOR PERMISSION",
+          "valid_from": "2026-12-13T22:00:00Z",
+          "valid_to": "2026-12-13T22:50:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QMRLC",
+          "lower_limit": "000",
+          "upper_limit": "999",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "c3bad6a6918c31c6a5fd3f87c92238993817731438fb892eb2cd4a1509e23ebd"
+        },
         "I6979/26": {
           "notam_id": "I6979/26",
           "icao": "RJNG",
