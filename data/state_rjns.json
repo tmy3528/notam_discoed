@@ -3,10 +3,10 @@
   "current_icao": "RJNS",
   "last_checked_icao": "RJNS",
   "last_config_icao": "RJNS",
-  "updated_at": "2026-12-11T01:30:43Z",
+  "updated_at": "2026-12-11T02:30:49Z",
   "airfields": {
     "RJNS": {
-      "last_checked_at": "2026-12-11T01:30:43Z",
+      "last_checked_at": "2026-12-11T02:30:49Z",
       "notams": {
         "L5409/26": {
           "notam_id": "L5409/26",
