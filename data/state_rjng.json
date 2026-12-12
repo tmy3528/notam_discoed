@@ -3,10 +3,10 @@
   "current_icao": "RJNG",
   "last_checked_icao": "RJNG",
   "last_config_icao": "RJNG",
-  "updated_at": "2026-12-12T09:30:37Z",
+  "updated_at": "2026-12-12T10:30:36Z",
   "airfields": {
     "RJNG": {
-      "last_checked_at": "2026-12-12T09:30:37Z",
+      "last_checked_at": "2026-12-12T10:30:36Z",
       "notams": {
         "I6989/26": {
           "notam_id": "I6989/26",
@@ -24,23 +24,6 @@
           "notam_type": "NOTAMN",
           "source": "skyinfo",
           "content_hash": "c3bad6a6918c31c6a5fd3f87c92238993817731438fb892eb2cd4a1509e23ebd"
-        },
-        "I6979/26": {
-          "notam_id": "I6979/26",
-          "icao": "RJNG",
-          "raw_text": "I6979/26 NOTAMN\nQ)RJJJ/QWHLW/IV/M/AW/000/008/3522N13653E001\nA)RJNG B)2612120900 C)2612120930\nE)FIREWORKS:\nPLACE: RADIUS 65M CENTER 352220N1365235E\n(KONAN-SHI IN AICHI)\nF)GND G)739FT AGL",
-          "body": "FIREWORKS: PLACE: RADIUS 65M CENTER 352220N1365235E (KONAN-SHI IN AICHI)",
-          "valid_from": "2026-12-12T09:00:00Z",
-          "valid_to": "2026-12-12T09:30:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QWHLW",
-          "lower_limit": "GND",
-          "upper_limit": "739FT AGL",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "90617a715e5c27f5893fcb15bb00424b41d4158102a24421be87dcfde051de53"
         },
         "I6926/26": {
           "notam_id": "I6926/26",
