@@ -3,10 +3,10 @@
   "current_icao": "RJNG",
   "last_checked_icao": "RJNG",
   "last_config_icao": "RJNG",
-  "updated_at": "2026-12-13T00:30:44Z",
+  "updated_at": "2026-12-13T01:30:43Z",
   "airfields": {
     "RJNG": {
-      "last_checked_at": "2026-12-13T00:30:44Z",
+      "last_checked_at": "2026-12-13T01:30:43Z",
       "notams": {
         "I6989/26": {
           "notam_id": "I6989/26",
