@@ -3,11 +3,45 @@
   "current_icao": "RJAH",
   "last_checked_icao": "RJAH",
   "last_config_icao": "RJAH",
-  "updated_at": "2026-12-14T09:30:36Z",
+  "updated_at": "2026-12-14T10:30:36Z",
   "airfields": {
     "RJAH": {
-      "last_checked_at": "2026-12-14T09:30:36Z",
+      "last_checked_at": "2026-12-14T10:30:36Z",
       "notams": {
+        "L5447/26": {
+          "notam_id": "L5447/26",
+          "icao": "RJAH",
+          "raw_text": "L5447/26 NOTAMN\nQ)RJJJ/QCPAS/I/BO/A/000/999/3611N14025E005\nA)RJAH B)2612151400 C)2612151800\nE)PAR FOR RWY 21L U/S DUE TO MAINT",
+          "body": "PAR FOR RWY 21L U/S DUE TO MAINT",
+          "valid_from": "2026-12-15T14:00:00Z",
+          "valid_to": "2026-12-15T18:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QCPAS",
+          "lower_limit": "000",
+          "upper_limit": "999",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "25949c0da5aea853ca0b39561e21ee422a8be75c8b9b3c5c0ff0e1c51d523974"
+        },
+        "L5446/26": {
+          "notam_id": "L5446/26",
+          "icao": "RJAH",
+          "raw_text": "L5446/26 NOTAMN\nQ)RJJJ/QCPAS/I/BO/A/000/999/3611N14025E005\nA)RJAH B)2612151400 C)2612151800\nE)PAR FOR RWY 03R U/S DUE TO MAINT",
+          "body": "PAR FOR RWY 03R U/S DUE TO MAINT",
+          "valid_from": "2026-12-15T14:00:00Z",
+          "valid_to": "2026-12-15T18:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QCPAS",
+          "lower_limit": "000",
+          "upper_limit": "999",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "bf7efc6fe08a9ea00cacd34ff5bddf14125dd43e5e96e1958b1735973c76ece7"
+        },
         "L5129/26": {
           "notam_id": "L5129/26",
           "icao": "RJAH",
