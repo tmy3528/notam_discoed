@@ -3,11 +3,28 @@
   "current_icao": "RJNA",
   "last_checked_icao": "RJNA",
   "last_config_icao": "RJNA",
-  "updated_at": "2026-12-15T08:30:37Z",
+  "updated_at": "2026-12-15T09:30:40Z",
   "airfields": {
     "RJNA": {
-      "last_checked_at": "2026-12-15T08:30:37Z",
+      "last_checked_at": "2026-12-15T09:30:40Z",
       "notams": {
+        "M1792/26": {
+          "notam_id": "M1792/26",
+          "icao": "RJNA",
+          "raw_text": "M1792/26 NOTAMN\nQ)RJJJ/QWULW/IV/BO/AW/000/006/3517N13656E001\nA)RJNA B)2612190000 C)2612190300\nE)UNMANNED ACFT:\nAREA: RADIUS 115M CENTER 351707N1365615E\n(KOMAKI-SHI IN AICHI)\nWT: 1.1KG\nF)SFC G)519FT AMSL",
+          "body": "UNMANNED ACFT: AREA: RADIUS 115M CENTER 351707N1365615E (KOMAKI-SHI IN AICHI) WT: 1.1KG",
+          "valid_from": "2026-12-19T00:00:00Z",
+          "valid_to": "2026-12-19T03:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QWULW",
+          "lower_limit": "SFC",
+          "upper_limit": "519FT AMSL",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "d9b4067aa59246d1acfef9fed41c7dd090cfb40e10d62c64f7b061c49f092731"
+        },
         "M1791/26": {
           "notam_id": "M1791/26",
           "icao": "RJNA",
