@@ -3,11 +3,28 @@
   "current_icao": "RJNG",
   "last_checked_icao": "RJNG",
   "last_config_icao": "RJNG",
-  "updated_at": "2026-12-15T15:30:38Z",
+  "updated_at": "2026-12-15T16:30:47Z",
   "airfields": {
     "RJNG": {
-      "last_checked_at": "2026-12-15T15:30:38Z",
+      "last_checked_at": "2026-12-15T16:30:47Z",
       "notams": {
+        "I7075/26": {
+          "notam_id": "I7075/26",
+          "icao": "RJNG",
+          "raw_text": "I7075/26 NOTAMN\nQ)RJJJ/QOLAS/IV/M/A/000/006/3524N13652E005\nA)RJNG B)2701050000 C)2701120700\nE)OBST LGT U/S\nTYPE: TOWER\nPSN: 352656.5N1365616.3E ELEV: 564FT AMSL\n(SEKI-SHI IN GIFU)",
+          "body": "OBST LGT U/S TYPE: TOWER PSN: 352656.5N1365616.3E ELEV: 564FT AMSL (SEKI-SHI IN GIFU)",
+          "valid_from": "2027-01-05T00:00:00Z",
+          "valid_to": "2027-01-12T07:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QOLAS",
+          "lower_limit": "000",
+          "upper_limit": "006",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "5d3cf3314239c4b2f118a11c70805cec385330015e8560077bef1af40e289dbd"
+        },
         "I6584/26": {
           "notam_id": "I6584/26",
           "icao": "RJNG",
