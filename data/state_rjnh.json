@@ -3,28 +3,11 @@
   "current_icao": "RJNH",
   "last_checked_icao": "RJNH",
   "last_config_icao": "RJNH",
-  "updated_at": "2026-12-16T01:30:35Z",
+  "updated_at": "2026-12-16T02:30:34Z",
   "airfields": {
     "RJNH": {
-      "last_checked_at": "2026-12-16T01:30:35Z",
+      "last_checked_at": "2026-12-16T02:30:34Z",
       "notams": {
-        "I7070/26": {
-          "notam_id": "I7070/26",
-          "icao": "RJNH",
-          "raw_text": "I7070/26 NOTAMN\nQ)RJJJ/QWPLW/IV/M/AW/000/042/3445N13742E001\nA)RJNH B)2612160050 C)2612160150\nE)PJE:\nPLACE: RADIUS 1NM CENTER 344501N1374211E\n(OVER RJNH)\n(HAMAMATSU-SHI IN SHIZUOKA)\nUSING ACFT: 1H60\nWX COND: VMC ONLY\nF)SFC G)4150FT AMSL",
-          "body": "PJE: PLACE: RADIUS 1NM CENTER 344501N1374211E (OVER RJNH) (HAMAMATSU-SHI IN SHIZUOKA) USING ACFT: 1H60 WX COND: VMC ONLY",
-          "valid_from": "2026-12-16T00:50:00Z",
-          "valid_to": "2026-12-16T01:50:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QWPLW",
-          "lower_limit": "SFC",
-          "upper_limit": "4150FT AMSL",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "ff8cf413b2656b24a6fbbc9e05d35e35a5290eede4336322790a2926a4a12d07"
-        },
         "I7063/26": {
           "notam_id": "I7063/26",
           "icao": "RJNH",
