@@ -3,11 +3,28 @@
   "current_icao": "RJNS",
   "last_checked_icao": "RJNS",
   "last_config_icao": "RJNS",
-  "updated_at": "2026-12-16T03:30:37Z",
+  "updated_at": "2026-12-16T04:30:38Z",
   "airfields": {
     "RJNS": {
-      "last_checked_at": "2026-12-16T03:30:37Z",
+      "last_checked_at": "2026-12-16T04:30:38Z",
       "notams": {
+        "L5466/26": {
+          "notam_id": "L5466/26",
+          "icao": "RJNS",
+          "raw_text": "L5466/26 NOTAMN\nQ)RJJJ/QMXLC/IV/M/A/000/999/3448N13811E005\nA)RJNS B)2612160430 C)2612160615\nE)TWY P2 CLSD DUE TO ENG RUN UP\nEXC ACFT WITH PRIOR PERMISSION",
+          "body": "TWY P2 CLSD DUE TO ENG RUN UP EXC ACFT WITH PRIOR PERMISSION",
+          "valid_from": "2026-12-16T04:30:00Z",
+          "valid_to": "2026-12-16T06:15:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QMXLC",
+          "lower_limit": "000",
+          "upper_limit": "999",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "db891bd6782cc40f55f520a4e155749ba891dce672f77bc980ee20e197638d36"
+        },
         "L5409/26": {
           "notam_id": "L5409/26",
           "icao": "RJNS",
