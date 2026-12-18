@@ -3,10 +3,10 @@
   "current_icao": "RJNH",
   "last_checked_icao": "RJNH",
   "last_config_icao": "RJNH",
-  "updated_at": "2026-12-17T23:30:32Z",
+  "updated_at": "2026-12-18T00:30:39Z",
   "airfields": {
     "RJNH": {
-      "last_checked_at": "2026-12-17T23:30:32Z",
+      "last_checked_at": "2026-12-18T00:30:39Z",
       "notams": {
         "I7063/26": {
           "notam_id": "I7063/26",
@@ -24,23 +24,6 @@
           "notam_type": "NOTAMN",
           "source": "skyinfo",
           "content_hash": "9250ac30e5a8a2e1b358181ae22dec6893ecd865e5ae15366960a48db75f7969"
-        },
-        "I7025/26": {
-          "notam_id": "I7025/26",
-          "icao": "RJNH",
-          "raw_text": "I7025/26 NOTAMN\nQ)RJJJ/QFALT/IV/NBO/A/000/999/3445N13742E005\nA)RJNH B)2612170000 C)2612180020\nD)0000/0020\nE)AD RESTRICTED OPS DUE TO NOISE ABATEMENT\nPROHIBITION:TKOF,LDG,HOVERING,TGL,LOW APCH,STA FULL STOP,ENG RUN UP\nAVBL:ENG START,TAX\nEXC MISSION,EMERG ACFT",
-          "body": "AD RESTRICTED OPS DUE TO NOISE ABATEMENT PROHIBITION:TKOF,LDG,HOVERING,TGL,LOW APCH,STA FULL STOP,ENG RUN UP AVBL:ENG START,TAX EXC MISSION,EMERG ACFT",
-          "valid_from": "2026-12-17T00:00:00Z",
-          "valid_to": "2026-12-18T00:20:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": "0000/0020",
-          "q_code": "QFALT",
-          "lower_limit": "000",
-          "upper_limit": "999",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "c72c1fa6947ef5f49cac32c5570a2a8638f7f82fa44faf992dd4394c10047db0"
         },
         "I6949/26": {
           "notam_id": "I6949/26",
