@@ -3,10 +3,10 @@
   "current_icao": "RJNG",
   "last_checked_icao": "RJNG",
   "last_config_icao": "RJNG",
-  "updated_at": "2026-12-19T07:30:40Z",
+  "updated_at": "2026-12-19T08:30:41Z",
   "airfields": {
     "RJNG": {
-      "last_checked_at": "2026-12-19T07:30:40Z",
+      "last_checked_at": "2026-12-19T08:30:41Z",
       "notams": {
         "I7120/26": {
           "notam_id": "I7120/26",
@@ -24,23 +24,6 @@
           "notam_type": "NOTAMN",
           "source": "skyinfo",
           "content_hash": "7431317b251160580f84acce6c6a2f8c780625ae03b85e0f80c0cc6d4d8a0df1"
-        },
-        "I7119/26": {
-          "notam_id": "I7119/26",
-          "icao": "RJNG",
-          "raw_text": "I7119/26 NOTAMN\nQ)RJJJ/QWULW/IV/BO/AW/000/011/3523N13654E002\nA)RJNG B)2612190000 C)2612190730\nE)UNMANNED ACFT:\nAREA: BOUNDED BY FLW POINTS\n352313N1365415E - 352315N1365422E - 352316N1365428E - 352315N1365449E\n- 352315N1365455E - 352216N1365446E - 352220N1365352E -\n352259N1365403E - 352259N1365410E - 352258N1365412E - 352257N1365415E\n- 352257N1365418E - 352259N1365420E - 352300N1365420E -\n352301N1365422E - 352302N1365424E - 352304N1365423E - 352306N1365414E\n- 352313N1365415E\n(KAKAMIGAHARA-SHI IN GIFU, NIWA-GUN, KONAN-SHI IN AICHI)\nWT: 1.3KG\nF)SFC G)1011FT AMSL",
-          "body": "UNMANNED ACFT: AREA: BOUNDED BY FLW POINTS 352313N1365415E - 352315N1365422E - 352316N1365428E - 352315N1365449E - 352315N1365455E - 352216N1365446E - 352220N1365352E - 352259N1365403E - 352259N1365410E - 352258N1365412E - 352257N1365415E - 352257N1365418E - 352259N1365420E - 352300N1365420E - 352301N1365422E - 352302N1365424E - 352304N1365423E - 352306N1365414E - 352313N1365415E (KAKAMIGAHARA-SHI IN GIFU, NIWA-GUN, KONAN-SHI IN AICHI) WT: 1.3KG",
-          "valid_from": "2026-12-19T00:00:00Z",
-          "valid_to": "2026-12-19T07:30:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QWULW",
-          "lower_limit": "SFC",
-          "upper_limit": "1011FT AMSL",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "978aabdb078a357e60846cec779f6e92e591bb85871abfd0927213d15488dcf9"
         },
         "I7075/26": {
           "notam_id": "I7075/26",
