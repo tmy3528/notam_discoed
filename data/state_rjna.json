@@ -3,10 +3,10 @@
   "current_icao": "RJNA",
   "last_checked_icao": "RJNA",
   "last_config_icao": "RJNA",
-  "updated_at": "2026-12-19T06:43:02Z",
+  "updated_at": "2026-12-19T07:30:41Z",
   "airfields": {
     "RJNA": {
-      "last_checked_at": "2026-12-19T06:43:02Z",
+      "last_checked_at": "2026-12-19T07:30:41Z",
       "notams": {
         "M1791/26": {
           "notam_id": "M1791/26",
@@ -24,23 +24,6 @@
           "notam_type": "NOTAMN",
           "source": "skyinfo",
           "content_hash": "5e0a9780d403b4d36e9e4ae78acae0fdaf945f085d58b683bf7399a063acbc2d"
-        },
-        "M1681/26": {
-          "notam_id": "M1681/26",
-          "icao": "RJNA",
-          "raw_text": "M1681/26 NOTAMN\nQ)RJJJ/QFMAU/IV/BO/A/000/999/3515N13655E005\nA)RJNA B)2612190000 C)2612190700\nE)LOW LVL WS ADVS NOT PROVIDED DUE TO MAINT",
-          "body": "LOW LVL WS ADVS NOT PROVIDED DUE TO MAINT",
-          "valid_from": "2026-12-19T00:00:00Z",
-          "valid_to": "2026-12-19T07:00:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QFMAU",
-          "lower_limit": "000",
-          "upper_limit": "999",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "2128fd0a30d4bb93134a0ab32a2c1c836e708fb9614571d01c2ebcb779158737"
         },
         "M1615/26": {
           "notam_id": "M1615/26",
