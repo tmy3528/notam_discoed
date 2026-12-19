@@ -3,45 +3,11 @@
   "current_icao": "RJAH",
   "last_checked_icao": "RJAH",
   "last_config_icao": "RJAH",
-  "updated_at": "2026-12-19T06:30:38Z",
+  "updated_at": "2026-12-19T06:42:59Z",
   "airfields": {
     "RJAH": {
-      "last_checked_at": "2026-12-19T06:30:38Z",
+      "last_checked_at": "2026-12-19T06:42:59Z",
       "notams": {
-        "L5459/26": {
-          "notam_id": "L5459/26",
-          "icao": "RJAH",
-          "raw_text": "L5459/26 NOTAMN\nQ)RJJJ/QFTAS/I/B/A/000/999/3611N14025E005\nA)RJAH B)2612182300 C)2612190900\nE)RVR DATA RWY 21 THR SIDE NOT PROVIDED DUE TO MAINT",
-          "body": "RVR DATA RWY 21 THR SIDE NOT PROVIDED DUE TO MAINT",
-          "valid_from": "2026-12-18T23:00:00Z",
-          "valid_to": "2026-12-19T09:00:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QFTAS",
-          "lower_limit": "000",
-          "upper_limit": "999",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "28933666525320a1763566a8b7b6491a583c902b04578e89d1284de410524773"
-        },
-        "L5457/26": {
-          "notam_id": "L5457/26",
-          "icao": "RJAH",
-          "raw_text": "L5457/26 NOTAMN\nQ)RJJJ/QFTAS/I/B/A/000/999/3611N14025E005\nA)RJAH B)2612182300 C)2612190900\nE)RVR DATA RWY 03 THR SIDE NOT PROVIDED DUE TO MAINT",
-          "body": "RVR DATA RWY 03 THR SIDE NOT PROVIDED DUE TO MAINT",
-          "valid_from": "2026-12-18T23:00:00Z",
-          "valid_to": "2026-12-19T09:00:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QFTAS",
-          "lower_limit": "000",
-          "upper_limit": "999",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "574c3cdb70efdbbb8575ede62bf65777c06c00cd240f20f05d55f08acafb61aa"
-        },
         "L5129/26": {
           "notam_id": "L5129/26",
           "icao": "RJAH",
