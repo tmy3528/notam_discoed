@@ -3,11 +3,28 @@
   "current_icao": "RJNS",
   "last_checked_icao": "RJNS",
   "last_config_icao": "RJNS",
-  "updated_at": "2026-12-20T18:30:54Z",
+  "updated_at": "2026-12-20T18:42:23Z",
   "airfields": {
     "RJNS": {
-      "last_checked_at": "2026-12-20T18:30:54Z",
+      "last_checked_at": "2026-12-20T18:42:23Z",
       "notams": {
+        "L5568/26": {
+          "notam_id": "L5568/26",
+          "icao": "RJNS",
+          "raw_text": "L5568/26 NOTAMN\nQ)RJJJ/QAATT/IV/BO/A/000/999/3448N13811E005\nA)RJNS B)2701201500 C)2702031500\nE)TRIGGER NOTAM-PERM AIRAC AIP AMDT NR16/2026\nWEF 21 JAN 2027\nREVISION OF MVA CHART",
+          "body": "TRIGGER NOTAM-PERM AIRAC AIP AMDT NR16/2026 WEF 21 JAN 2027 REVISION OF MVA CHART",
+          "valid_from": "2027-01-20T15:00:00Z",
+          "valid_to": "2027-02-03T15:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QAATT",
+          "lower_limit": "000",
+          "upper_limit": "999",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "1941a369c3edf86ec5d61dd0097bf90296100a5eb9c7ae136b32bff16486a124"
+        },
         "L5409/26": {
           "notam_id": "L5409/26",
           "icao": "RJNS",
