@@ -3,10 +3,10 @@
   "current_icao": "RJNH",
   "last_checked_icao": "RJNH",
   "last_config_icao": "RJNH",
-  "updated_at": "2026-12-21T15:30:54Z",
+  "updated_at": "2026-12-21T16:30:44Z",
   "airfields": {
     "RJNH": {
-      "last_checked_at": "2026-12-21T15:30:54Z",
+      "last_checked_at": "2026-12-21T16:30:44Z",
       "notams": {
         "I7174/26": {
           "notam_id": "I7174/26",
