@@ -3,11 +3,28 @@
   "current_icao": "RJNH",
   "last_checked_icao": "RJNH",
   "last_config_icao": "RJNH",
-  "updated_at": "2026-12-22T02:30:39Z",
+  "updated_at": "2026-12-22T03:30:51Z",
   "airfields": {
     "RJNH": {
-      "last_checked_at": "2026-12-22T02:30:39Z",
+      "last_checked_at": "2026-12-22T03:30:51Z",
       "notams": {
+        "I7186/26": {
+          "notam_id": "I7186/26",
+          "icao": "RJNH",
+          "raw_text": "I7186/26 NOTAMN\nQ)RJJJ/QFMAU/IV/BO/A/000/999/3445N13742E005\nA)RJNH B)2701030100 C)2701030545\nE)LOW LVL WIND SHEAR ADVS NOT PROVIDED DUE TO MAINT",
+          "body": "LOW LVL WIND SHEAR ADVS NOT PROVIDED DUE TO MAINT",
+          "valid_from": "2027-01-03T01:00:00Z",
+          "valid_to": "2027-01-03T05:45:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QFMAU",
+          "lower_limit": "000",
+          "upper_limit": "999",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "13a79acab4a6f3270263808236b80a6a12437fc54623e39565db56475151902f"
+        },
         "I7174/26": {
           "notam_id": "I7174/26",
           "icao": "RJNH",
