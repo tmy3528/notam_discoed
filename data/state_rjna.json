@@ -3,11 +3,45 @@
   "current_icao": "RJNA",
   "last_checked_icao": "RJNA",
   "last_config_icao": "RJNA",
-  "updated_at": "2026-12-22T09:30:42Z",
+  "updated_at": "2026-12-22T10:30:42Z",
   "airfields": {
     "RJNA": {
-      "last_checked_at": "2026-12-22T09:30:42Z",
+      "last_checked_at": "2026-12-22T10:30:42Z",
       "notams": {
+        "M1848/26": {
+          "notam_id": "M1848/26",
+          "icao": "RJNA",
+          "raw_text": "M1848/26 NOTAMN\nQ)RJJJ/QFWAS/V/M/A/000/999/3515N13655E005\nA)RJNA B)2701040130 C)2701040230\nE)WDI RWY 16 THR SIDE U/S DUE TO MAINT\nRMK: VMC ONLY",
+          "body": "WDI RWY 16 THR SIDE U/S DUE TO MAINT RMK: VMC ONLY",
+          "valid_from": "2027-01-04T01:30:00Z",
+          "valid_to": "2027-01-04T02:30:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QFWAS",
+          "lower_limit": "000",
+          "upper_limit": "999",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "b6ac99cb8f79c5c7c77b2685060d1b8aad38560a3ab322cd346d016246c27c64"
+        },
+        "M1847/26": {
+          "notam_id": "M1847/26",
+          "icao": "RJNA",
+          "raw_text": "M1847/26 NOTAMN\nQ)RJJJ/QFWAS/V/M/A/000/999/3515N13655E005\nA)RJNA B)2701040030 C)2701040130\nE)WDI RWY 34 THR SIDE U/S DUE TO MAINT\nRMK: VMC ONLY",
+          "body": "WDI RWY 34 THR SIDE U/S DUE TO MAINT RMK: VMC ONLY",
+          "valid_from": "2027-01-04T00:30:00Z",
+          "valid_to": "2027-01-04T01:30:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QFWAS",
+          "lower_limit": "000",
+          "upper_limit": "999",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "af68f9bb94221aeaaaee8fd8f4890f92b0801d4faf40ac0886a92f9897b01b65"
+        },
         "M1791/26": {
           "notam_id": "M1791/26",
           "icao": "RJNA",
