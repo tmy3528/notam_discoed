@@ -3,10 +3,10 @@
   "current_icao": "RJNA",
   "last_checked_icao": "RJNA",
   "last_config_icao": "RJNA",
-  "updated_at": "2026-12-22T21:30:56Z",
+  "updated_at": "2026-12-22T22:16:55Z",
   "airfields": {
     "RJNA": {
-      "last_checked_at": "2026-12-22T21:30:56Z",
+      "last_checked_at": "2026-12-22T22:16:55Z",
       "notams": {
         "M1848/26": {
           "notam_id": "M1848/26",
