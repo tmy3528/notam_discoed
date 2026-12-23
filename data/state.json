@@ -3,28 +3,11 @@
   "current_icao": "RJAH",
   "last_checked_icao": "RJAH",
   "last_config_icao": "RJAH",
-  "updated_at": "2026-12-23T02:30:37Z",
+  "updated_at": "2026-12-23T02:43:05Z",
   "airfields": {
     "RJAH": {
-      "last_checked_at": "2026-12-23T02:30:37Z",
+      "last_checked_at": "2026-12-23T02:43:05Z",
       "notams": {
-        "L5607/26": {
-          "notam_id": "L5607/26",
-          "icao": "RJAH",
-          "raw_text": "L5607/26 NOTAMN\nQ)RJJJ/QWPLW/IV/M/AW/000/041/3611N14025E001\nA)RJAH B)2612230030 C)2612230230\nE)PJE:\nPLACE: RADIUS 1NM CENTER 361053N1402454E\n(OVER RJAH)\n(OMITAMA-SHI IN IBARAKI)\nUSING ACFT : 1H60\nWX COND : VMC ONLY\nF)SFC G)4100FT AMSL",
-          "body": "PJE: PLACE: RADIUS 1NM CENTER 361053N1402454E (OVER RJAH) (OMITAMA-SHI IN IBARAKI) USING ACFT : 1H60 WX COND : VMC ONLY",
-          "valid_from": "2026-12-23T00:30:00Z",
-          "valid_to": "2026-12-23T02:30:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QWPLW",
-          "lower_limit": "SFC",
-          "upper_limit": "4100FT AMSL",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "39c32e9420ed79f149a1364db36e857ea7aad9af5b37f295fd89010efbb1b5db"
-        },
         "L5129/26": {
           "notam_id": "L5129/26",
           "icao": "RJAH",
