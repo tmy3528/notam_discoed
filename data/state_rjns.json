@@ -3,10 +3,10 @@
   "current_icao": "RJNS",
   "last_checked_icao": "RJNS",
   "last_config_icao": "RJNS",
-  "updated_at": "2026-12-23T08:30:42Z",
+  "updated_at": "2026-12-23T09:30:44Z",
   "airfields": {
     "RJNS": {
-      "last_checked_at": "2026-12-23T08:30:42Z",
+      "last_checked_at": "2026-12-23T09:30:44Z",
       "notams": {
         "L5568/26": {
           "notam_id": "L5568/26",
@@ -126,23 +126,6 @@
           "notam_type": "NOTAMN",
           "source": "skyinfo",
           "content_hash": "3fe49a0430dd92df28e38532e8b02b018e035fac8161e1f997f6b8fafb5b22e0"
-        },
-        "L4488/26": {
-          "notam_id": "L4488/26",
-          "icao": "RJNS",
-          "raw_text": "L4488/26 NOTAMR L4454/26\nQ)RJJJ/QFFCG/IV/NBO/A/000/999/3448N13811E005\nA)RJNS B)2610200427 C)2612310800\nE)AD CAT FOR FIRE FIGHTING DOWNGRADED FM 9 TO 8\nDUE TO FIRE TRUCK MAINT",
-          "body": "AD CAT FOR FIRE FIGHTING DOWNGRADED FM 9 TO 8 DUE TO FIRE TRUCK MAINT",
-          "valid_from": "2026-10-20T04:27:00Z",
-          "valid_to": "2026-12-31T08:00:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QFFCG",
-          "lower_limit": "000",
-          "upper_limit": "999",
-          "notam_type": "NOTAMR",
-          "source": "skyinfo",
-          "content_hash": "2a66404f5302f3400c50ac764d3d55dcd80ddd3e02bc38e4d75927d31cf0af47"
         },
         "L4375/26": {
           "notam_id": "L4375/26",
