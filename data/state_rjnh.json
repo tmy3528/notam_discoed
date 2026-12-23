@@ -3,11 +3,28 @@
   "current_icao": "RJNH",
   "last_checked_icao": "RJNH",
   "last_config_icao": "RJNH",
-  "updated_at": "2026-12-23T05:30:52Z",
+  "updated_at": "2026-12-23T06:30:41Z",
   "airfields": {
     "RJNH": {
-      "last_checked_at": "2026-12-23T05:30:52Z",
+      "last_checked_at": "2026-12-23T06:30:41Z",
       "notams": {
+        "I7205/26": {
+          "notam_id": "I7205/26",
+          "icao": "RJNH",
+          "raw_text": "I7205/26 NOTAMN\nQ)RJJJ/QOBCE/IV/M/A/000/004/3445N13742E005\nA)RJNH B)2701082300 C)2701090800\nE)CRANE EXIST ABV HORIZONTAL SFC\nPSN : 344412N1374309E\n(APRX QTE/135DEG 2117M FM RJNH ARP)\n(HAMAMATSU-SHI IN SHIZUOKA)\nNUMBER: 1\nCOOR: HAMAMATSU BASE OPERATIONS\nTEL 053-472-1111(EXTENSION 3208)\nEXC ACFT WITH PRIOR PERMISSION AT LEAST 10 MIN BFR\nRMK: WX MNM,INSTRUMENT APCH PROC,SID,STAR NO CHANGE\nF)SFC G)336FT AMSL",
+          "body": "CRANE EXIST ABV HORIZONTAL SFC PSN : 344412N1374309E (APRX QTE/135DEG 2117M FM RJNH ARP) (HAMAMATSU-SHI IN SHIZUOKA) NUMBER: 1 COOR: HAMAMATSU BASE OPERATIONS TEL 053-472-1111(EXTENSION 3208) EXC ACFT WITH PRIOR PERMISSION AT LEAST 10 MIN BFR RMK: WX MNM,INSTRUMENT APCH PROC,SID,STAR NO CHANGE",
+          "valid_from": "2027-01-08T23:00:00Z",
+          "valid_to": "2027-01-09T08:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QOBCE",
+          "lower_limit": "SFC",
+          "upper_limit": "336FT AMSL",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "03dedfc611da0f7ce83a3f33234e3a6bba740135f3dee6a534c437f5314b6c53"
+        },
         "I7186/26": {
           "notam_id": "I7186/26",
           "icao": "RJNH",
