@@ -3,10 +3,10 @@
   "current_icao": "RJNS",
   "last_checked_icao": "RJNS",
   "last_config_icao": "RJNS",
-  "updated_at": "2026-12-24T10:30:42Z",
+  "updated_at": "2026-12-24T11:30:52Z",
   "airfields": {
     "RJNS": {
-      "last_checked_at": "2026-12-24T10:30:42Z",
+      "last_checked_at": "2026-12-24T11:30:52Z",
       "notams": {
         "L5568/26": {
           "notam_id": "L5568/26",
@@ -75,23 +75,6 @@
           "notam_type": "NOTAMN",
           "source": "skyinfo",
           "content_hash": "5d9d77cba2653c746836984da87845f2fe24b934f0c1fc1bb03b532468574450"
-        },
-        "L5113/26": {
-          "notam_id": "L5113/26",
-          "icao": "RJNS",
-          "raw_text": "L5113/26 NOTAMN\nQ)RJJJ/QWHLW/IV/M/AW/000/015/3449N13810E001\nA)RJNS B)2612240900 C)2612241100\nE)FIREWORKS:\nPLACE: RADIUS 140M CENTER 344917N1381008E\n(SHIMADA-SHI IN SHIZUOKA)\nF)GND G)1444FT AGL",
-          "body": "FIREWORKS: PLACE: RADIUS 140M CENTER 344917N1381008E (SHIMADA-SHI IN SHIZUOKA)",
-          "valid_from": "2026-12-24T09:00:00Z",
-          "valid_to": "2026-12-24T11:00:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QWHLW",
-          "lower_limit": "GND",
-          "upper_limit": "1444FT AGL",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "0bd101b6a49a523b3f633f73c4c17e16da04f2bb539cf3cfec1d5f5cec8524af"
         },
         "L4707/26": {
           "notam_id": "L4707/26",
