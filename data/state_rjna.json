@@ -3,10 +3,10 @@
   "current_icao": "RJNA",
   "last_checked_icao": "RJNA",
   "last_config_icao": "RJNA",
-  "updated_at": "2026-12-24T07:30:44Z",
+  "updated_at": "2026-12-24T08:30:42Z",
   "airfields": {
     "RJNA": {
-      "last_checked_at": "2026-12-24T07:30:44Z",
+      "last_checked_at": "2026-12-24T08:30:42Z",
       "notams": {
         "M1848/26": {
           "notam_id": "M1848/26",
@@ -58,23 +58,6 @@
           "notam_type": "NOTAMR",
           "source": "skyinfo",
           "content_hash": "652137d3c94b0cf03be63685fddc6559eab749c3b692f70cd411273e22d2a490"
-        },
-        "M1566/26": {
-          "notam_id": "M1566/26",
-          "icao": "RJNA",
-          "raw_text": "M1566/26 NOTAMN\nQ)RJJJ/QOBCE/IV/M/A/000/003/3515N13655E005\nA)RJNA B)2702052148 C)2702070826\nD)05 2148/0825 06 2147/0826\nE)CRANE EXIST ABV HORIZONTAL SFC\n1.AREA: WI A RADIUS OF 9.9M OF 351718.83N1365538.50E\n(APRX QTE/004DEG 3653.5M FM RJNA ARP)\n(KOMAKI-SHI IN AICHI)\n2.NUMBER:1\n3.RMK:(1)WX MNM,INSTRUMENT APCH PROC,SID,STAR NO CHANGE\n(2)OBST DAY MARKING INSTL\nF)SFC G)230FT AMSL",
-          "body": "CRANE EXIST ABV HORIZONTAL SFC 1.AREA: WI A RADIUS OF 9.9M OF 351718.83N1365538.50E (APRX QTE/004DEG 3653.5M FM RJNA ARP) (KOMAKI-SHI IN AICHI) 2.NUMBER:1 3.RMK:(1)WX MNM,INSTRUMENT APCH PROC,SID,STAR NO CHANGE (2)OBST DAY MARKING INSTL",
-          "valid_from": "2027-02-05T21:48:00Z",
-          "valid_to": "2027-02-07T08:26:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": "05 2148/0825 06 2147/0826",
-          "q_code": "QOBCE",
-          "lower_limit": "SFC",
-          "upper_limit": "230FT AMSL",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "f44eb0708bfce8eec18ce30446c26a8c2a4898898f16682f657c5e64c5336d7d"
         },
         "M1522/26": {
           "notam_id": "M1522/26",

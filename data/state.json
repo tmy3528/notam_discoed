@@ -3,11 +3,45 @@
   "current_icao": "RJAH",
   "last_checked_icao": "RJAH",
   "last_config_icao": "RJAH",
-  "updated_at": "2026-12-24T07:30:42Z",
+  "updated_at": "2026-12-24T08:30:38Z",
   "airfields": {
     "RJAH": {
-      "last_checked_at": "2026-12-24T07:30:42Z",
+      "last_checked_at": "2026-12-24T08:30:38Z",
       "notams": {
+        "L5631/26": {
+          "notam_id": "L5631/26",
+          "icao": "RJAH",
+          "raw_text": "L5631/26 NOTAMN\nQ)RJJJ/QCGAS/I/BO/A/000/999/3611N14025E005\nA)RJAH B)2612271400 C)2612271800\nE)GCA-AP-SURVEILLANCE RADAR NOT PROVIDED DUE TO MAINT\nRMK: VMC ONLY",
+          "body": "GCA-AP-SURVEILLANCE RADAR NOT PROVIDED DUE TO MAINT RMK: VMC ONLY",
+          "valid_from": "2026-12-27T14:00:00Z",
+          "valid_to": "2026-12-27T18:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QCGAS",
+          "lower_limit": "000",
+          "upper_limit": "999",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "52a2d1d6f2fc3e99674165e15a132460d8a7888e671abf5e614d79c366af0bbe"
+        },
+        "L5629/26": {
+          "notam_id": "L5629/26",
+          "icao": "RJAH",
+          "raw_text": "L5629/26 NOTAMN\nQ)RJJJ/QSPXX/IV/BO/AE/000/999/3611N14025E040\nA)RJAH B)2612271400 C)2612271800\nE)RADAR SER NOT PROVIDED DUE TO AP-SURVEILLANCE RADAR/SSR MAINT\nRMK: VMC ONLY",
+          "body": "RADAR SER NOT PROVIDED DUE TO AP-SURVEILLANCE RADAR/SSR MAINT RMK: VMC ONLY",
+          "valid_from": "2026-12-27T14:00:00Z",
+          "valid_to": "2026-12-27T18:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": null,
+          "q_code": "QSPXX",
+          "lower_limit": "000",
+          "upper_limit": "999",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "5c0cf52f342daa2955ace1353c4f0ae066129b46f43941a595a1624ca9191857"
+        },
         "L5615/26": {
           "notam_id": "L5615/26",
           "icao": "RJAH",
