@@ -3,11 +3,28 @@
   "current_icao": "RJNG",
   "last_checked_icao": "RJNG",
   "last_config_icao": "RJNG",
-  "updated_at": "2026-12-25T03:30:56Z",
+  "updated_at": "2026-12-25T04:30:41Z",
   "airfields": {
     "RJNG": {
-      "last_checked_at": "2026-12-25T03:30:56Z",
+      "last_checked_at": "2026-12-25T04:30:41Z",
       "notams": {
+        "I7233/26": {
+          "notam_id": "I7233/26",
+          "icao": "RJNG",
+          "raw_text": "I7233/26 NOTAMN\nQ)RJJJ/QWULW/IV/BO/AW/000/020/3523N13655E002\nA)RJNG B)2612312201 C)2701030000\nD)2201/0000\nE)UNMANNED ACFT:\nAREA: BOUNDED BY FLW POINTS\n352247N1365438E - 352227N1365429E - 352235N1365519E - 352250N1365518E\n- 352247N1365438E\n(KAKAMIGAHARA-SHI IN GIFU,INUYAMA-SHI,NIWA-GUN IN AICHI)\nWT: 1KG\nFLT TIME: SR/0000\nF)SFC G)1913FT AMSL",
+          "body": "UNMANNED ACFT: AREA: BOUNDED BY FLW POINTS 352247N1365438E - 352227N1365429E - 352235N1365519E - 352250N1365518E - 352247N1365438E (KAKAMIGAHARA-SHI IN GIFU,INUYAMA-SHI,NIWA-GUN IN AICHI) WT: 1KG FLT TIME: SR/0000",
+          "valid_from": "2026-12-31T22:01:00Z",
+          "valid_to": "2027-01-03T00:00:00Z",
+          "valid_to_est": false,
+          "is_permanent": false,
+          "schedule": "2201/0000",
+          "q_code": "QWULW",
+          "lower_limit": "SFC",
+          "upper_limit": "1913FT AMSL",
+          "notam_type": "NOTAMN",
+          "source": "skyinfo",
+          "content_hash": "033292b699a9d98adfdc8fac49a709005dabf38979b63f80100545b5f510289d"
+        },
         "I7075/26": {
           "notam_id": "I7075/26",
           "icao": "RJNG",
