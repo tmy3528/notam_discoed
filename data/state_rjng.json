@@ -3,10 +3,10 @@
   "current_icao": "RJNG",
   "last_checked_icao": "RJNG",
   "last_config_icao": "RJNG",
-  "updated_at": "2026-12-25T00:30:40Z",
+  "updated_at": "2026-12-25T01:30:50Z",
   "airfields": {
     "RJNG": {
-      "last_checked_at": "2026-12-25T00:30:40Z",
+      "last_checked_at": "2026-12-25T01:30:50Z",
       "notams": {
         "I7075/26": {
           "notam_id": "I7075/26",
@@ -58,23 +58,6 @@
           "notam_type": "NOTAMN",
           "source": "skyinfo",
           "content_hash": "003a36d6a5dc3122da60cdab6318fe2632f3904c4d574fa0f89d681f8f27e2d4"
-        },
-        "I5557/26": {
-          "notam_id": "I5557/26",
-          "icao": "RJNG",
-          "raw_text": "I5557/26 NOTAMN\nQ)RJJJ/QOLAS/IV/M/A/000/006/3524N13652E005\nA)RJNG B)2610050142 C)2701022300\nE)OBST LGT U/S\nTYPE: BLDG\nPSN: 352128.5N1364833.3E ELEV: 518FT AMSL\n(ICHINOMIYA-SHI IN AICHI)\nOBST LGT IN PLACE OF OBST DAY MARKING FOR BLDG",
-          "body": "OBST LGT U/S TYPE: BLDG PSN: 352128.5N1364833.3E ELEV: 518FT AMSL (ICHINOMIYA-SHI IN AICHI) OBST LGT IN PLACE OF OBST DAY MARKING FOR BLDG",
-          "valid_from": "2026-10-05T01:42:00Z",
-          "valid_to": "2027-01-02T23:00:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": null,
-          "q_code": "QOLAS",
-          "lower_limit": "000",
-          "upper_limit": "006",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "6d5e75103aa946954b5039917fe2393c46b170818073d42e5d27e12187ed2383"
         }
       }
     }
