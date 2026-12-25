@@ -3,10 +3,10 @@
   "current_icao": "RJNG",
   "last_checked_icao": "RJNG",
   "last_config_icao": "RJNG",
-  "updated_at": "2026-12-25T07:30:40Z",
+  "updated_at": "2026-12-25T08:30:41Z",
   "airfields": {
     "RJNG": {
-      "last_checked_at": "2026-12-25T07:30:40Z",
+      "last_checked_at": "2026-12-25T08:30:41Z",
       "notams": {
         "I7233/26": {
           "notam_id": "I7233/26",
@@ -58,23 +58,6 @@
           "notam_type": "NOTAMN",
           "source": "skyinfo",
           "content_hash": "4c050b2876de765156863ffb79d45bcfbaa208932e8b1ee546610b96312fb0ed"
-        },
-        "I6522/26": {
-          "notam_id": "I6522/26",
-          "icao": "RJNG",
-          "raw_text": "I6522/26 NOTAMN\nQ)RJJJ/QWULW/IV/BO/AW/000/008/3525N13659E004\nA)RJNG B)2611240000 C)2612250730\nD)0000/0730\nE)BEYOND VISUAL LINE OF SIGHT UNMANNED ACFT:\nAREA: BOUNDED BY FLW POINTS\n352312N1365626E - 352349N1365602E - 352545N1365728E - 352631N1370017E\n- 352632N1370208E - 352606N1370229E - 352314N1365746E -\n352312N1365626E\n(MINOKAMO-SHI, KAKAMIGAHARA-SHI, KANI-SHI, KAMO-GUN IN GIFU,\nINUYAMA-SHI IN AICHI)\nWT: 9KG\nCONTACT INFORMATION: 080-3004-4719\nF)SFC G)722FT AMSL",
-          "body": "BEYOND VISUAL LINE OF SIGHT UNMANNED ACFT: AREA: BOUNDED BY FLW POINTS 352312N1365626E - 352349N1365602E - 352545N1365728E - 352631N1370017E - 352632N1370208E - 352606N1370229E - 352314N1365746E - 352312N1365626E (MINOKAMO-SHI, KAKAMIGAHARA-SHI, KANI-SHI, KAMO-GUN IN GIFU, INUYAMA-SHI IN AICHI) WT: 9KG CONTACT INFORMATION: 080-3004-4719",
-          "valid_from": "2026-11-24T00:00:00Z",
-          "valid_to": "2026-12-25T07:30:00Z",
-          "valid_to_est": false,
-          "is_permanent": false,
-          "schedule": "0000/0730",
-          "q_code": "QWULW",
-          "lower_limit": "SFC",
-          "upper_limit": "722FT AMSL",
-          "notam_type": "NOTAMN",
-          "source": "skyinfo",
-          "content_hash": "003a36d6a5dc3122da60cdab6318fe2632f3904c4d574fa0f89d681f8f27e2d4"
         }
       }
     }
